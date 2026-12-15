@@ -1,0 +1,375 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[hmargin=25mm,vmargin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,unicode-math}
+\usepackage{microtype,needspace}
+\usepackage[hidelinks,unicode]{hyperref}
+\setmainfont{Times New Roman}
+\setmathfont{texgyretermes-math.otf}
+\setlength{\parskip}{6bp}
+\setlength{\parindent}{1.15em}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\widowpenalty=10000
+\clubpenalty=5000
+\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\calE}{\mathcal E}
+\newcommand{\calH}{\mathcal H}
+\newcommand{\calT}{\mathcal T}
+\newcommand{\N}[2]{\lVert #1\rVert_{#2}}
+\newcommand{\HS}[1]{\N{#1}{2}}
+\newcommand{\calA}{\mathcal A}
+\newcommand{\calG}{\mathcal G}
+\newcommand{\calD}{\mathcal D}
+\newcommand{\calF}{\mathcal F}
+\newcommand{\calV}{\mathcal V}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\bal}{\mathfrak r}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\pX}{\sigma_1}
+\newcommand{\pY}{\sigma_2}
+\newcommand{\pZ}{\sigma_3}
+\hypersetup{pdftitle={Sharp hypercontractivity for erasure on three qubits},pdfauthor={Zirun Nie}}
+\begin{document}
+\begin{center}
+{\fontsize{19bp}{23bp}\selectfont\bfseries Sharp hypercontractivity for erasure\\on three qubits\par}
+\vspace{5pt}{\large Zirun Nie\par}
+Qiuzhen College, Tsinghua University\par
+16 December 2026 \quad Version 1.0
+\end{center}
+
+\noindent\textbf{Abstract.}
+Retain each of three qubits independently with probability $r$ and replace the others by their normalized partial trace. We prove that the resulting flagged map contracts $L^3$ into $L^6$ exactly when $r\le 2/5$, resolving a question of Yu. The threshold remains $(p-1)/(q-1)$ throughout an open neighborhood of $(3,6)$. For positive inputs the sixth-degree deficit admits an exact decomposition into trace squares on one and two copies. Swapping individual sites between the copies allows a single Pauli component to contribute to both factors. The accompanying integer certificate verifies the decomposition and gives a fourth-order stability estimate for arbitrary complex matrices.
+
+\section{The threshold on three sites}
+
+On $n$ qubits put $\tau=2^{-n}\tr$ and $\N{X}{p}=(\tau|X|^p)^{1/p}$. Let $E_R$ trace out the sites outside $R$ with normalized trace and restore identity matrices there, in the original site order. The erasure flag records the retained set $R$. The $q$th moment of the output and the deficit in the $p\to q$ inequality are
+\begin{align}
+ F_{q,r}(X)&=\sum_{R\subseteq[n]}r^{|R|}(1-r)^{n-|R|}\N{E_R X}{q}^{q},\label{moment}\\
+ G_{p,q,r}(X)&=\N{X}{p}^{q}-F_{q,r}(X).\label{gap}
+\end{align}
+Restoring an identity factor leaves the normalized norm unchanged. Thus \eqref{moment} is exactly the moment in Bao, Dong, Ou and Yao \cite[Eq.~(10)]{bao} and Yu \cite[Eq.~(1)]{yu}. We take $1<p<q<\infty$, $0\le r\le1$ and $0^0=1$.
+
+The Pauli matrix $Z=\operatorname{diag}(1,-1)$ on the first site gives a sharp candidate. For $|s|<1$,
+\begin{equation}\label{one}
+ G_{3,6,r}(I+sZ)=(6-15r)s^2+(9-15r)s^4-rs^6.
+\end{equation}
+At $r=2/5$ the first nonzero term has degree four. This is where the usual reduction to a quadratic input norm loses information. For $X\ge0$ one can bound the sixth moment of $E_R X$ by the fourth moment of $E_R(X^{3/2})$ and use the $2\to4$ inequality. On a flag erasing the first site of $I+sZ$, that substitution costs
+\[
+ \left(\frac{(1+s)^{3/2}+(1-s)^{3/2}}{2}\right)^4-1
+ =\frac32 s^2+O(s^4).
+\]
+The cost has lower order than the entire deficit. We work directly with the two copies of $X^3$ in the input moment.
+
+\begin{theorem}\label{main}
+For three qubits there is an open neighborhood $\calV$ of $(3,6)$ such that, for every $(p,q)\in\calV$,
+\[
+ G_{p,q,r}(X)\ge0\quad\text{for all }X\in M_8(\C)
+ \quad\Longleftrightarrow\quad
+ r\le\bal(p,q):=\frac{p-1}{q-1}.
+\]
+In particular the sharp $3\to6$ retention probability is $2/5$. Throughout this region, for $r\le\bal(p,q)$,
+\begin{equation}\label{complexstab}
+ G_{p,q,r}(X)\ \ge\
+ \frac{(\tau|X|)^{q-4}}{65}\,
+ \inf_{z\in\C}\N{X-zI}{2}^{4}.
+\end{equation}
+Equality in the norm inequality holds precisely for scalar matrices. The power four in the local stability estimate at $(3,6,2/5)$ is optimal.
+\end{theorem}
+
+For one and two qubits the same statement follows by adjoining identity factors. Section~\ref{extension} also allows further sites on which the input is diagonal in a fixed local basis. The unrestricted problem on four or more qubits remains open here.
+
+\subsection{The question and related estimates}
+
+Bao, Dong, Ou and Yao \cite[Section~1.3]{bao} asked about exponents above two and the sharp retention probability. The one-bit test is necessary for every tensor power. Nair and Wang \cite[Theorem~3]{nair} identify the classical binary erasure boundary. At $r=\bal(p,q)$ the one-bit inequality holds exactly for $q\le2p+2$. In particular $(3,6)$ lies in its interior as a pair of exponents. Classical tensorization then treats diagonal inputs on any number of sites.
+
+Yu \cite{yu} proved the reduction to the one-bit criterion for two qubits, gave a local argument near scalar matrices at the classical boundary for every fixed number of qubits, and obtained the global bound $r\le1/3$ at $(3,6)$ by the power substitution above. Yu's section on open problems singled out the global case $(n,p,q,r)=(3,3,6,2/5)$. Theorem~\ref{main} settles this case and gives nearby exponents by controlling the directions in which the second variation vanishes.
+
+The estimates in \cite{asymptotic} address a different limit, allowing an arbitrary number of sites and varying the spectrum or the ratio of exponents. Its exact multiplicativity results for exponents crossing two or for integral $p'$ and $q$ do not cover $p=3$, $p'=3/2$, $q=6$. The present proof uses no estimate from that work. It is a computer-assisted polynomial identity at fixed dimension, followed by an analytic perturbation argument.
+
+\section{Squares with two copies}\label{squares}
+
+We first describe the construction for any number of sites. Write $X=\sum_u X_u$ in its Pauli expansion by exact support. Thus $X_u$ is the sum of all terms having a nonidentity Pauli matrix precisely at the sites in $u$. In particular $X_\varnothing=(\tau X)I$ and $E_R X=\sum_{u\subseteq R}X_u$. The summands are orthogonal in $L^2$. For Hermitian $X$ each $X_u$ is Hermitian. With $\sigma_0=I$ the Pauli matrices are
+\[
+ \pX=\begin{pmatrix}0&1\\1&0\end{pmatrix},\qquad
+ \pY=\begin{pmatrix}0&-i\\i&0\end{pmatrix},\qquad
+ \pZ=\begin{pmatrix}1&0\\0&-1\end{pmatrix}.
+\]
+A second positive weight available for $X\ge0$ is
+\begin{equation}\label{sharp}
+ X^\sharp=\pY^{\otimes n}X^{\mathsf T}\pY^{\otimes n}
+ =\sum_u(-1)^{|u|}X_u.
+\end{equation}
+Here the transpose is taken on the entire matrix. The identity follows from $\pY\sigma_j^{\mathsf T}\pY=-\sigma_j$ for $j=1,2,3$.
+
+On two copies, let $S_m$ exchange the two factors at every site in $m$ and leave the other sites fixed. The single-site swaps commute. Their joint spectral projections are
+\[
+ \Pi_s=\prod_{\ell=1}^n
+ \frac{I+(-1)^{\one_{\ell\in s}} S_{\{\ell\}}}{2}.
+\]
+The two choices at a site project onto the symmetric and antisymmetric subspaces, respectively. Write $T=\tau\otimes\tau$.
+
+\begin{proposition}\label{gram}
+Suppose $L=(L_i)_i$ is a list of Hermitian matrices on two copies and $W\ge0$. For real symmetric matrices $Q_s\ge\lambda I$ define
+\begin{equation}\label{Ddef}
+ \calD(W,L,Q)=\sum_{s,i,j} Q_s(i,j)\re T(WL_i\Pi_sL_j).
+\end{equation}
+Then $\calD(W,L,Q)\ge\lambda\sum_i T(WL_i^2)$.
+\end{proposition}
+\begin{proof}
+For fixed $s$, the real parts in \eqref{Ddef} form the Gram matrix of $\Pi_sL_iW^{1/2}$ in the real inner product $\re T(A^*B)$. Pair it with $Q_s-\lambda I$ and use $\sum_s\Pi_s=I$.
+\end{proof}
+
+To see why the swaps enter, take an input with a two-site correlation but no one-site terms. For example, put $X=I+s(\pX\otimes\pX+\pZ\otimes\pZ)$ on two sites, with $0<|s|<1/2$. The product $X_{\{1\}}\otimes X_{\{2\}}$ vanishes. Yet exchanging the first site between the copies in $X_{\{1,2\}}\otimes I$ gives
+\[
+ s\big[(I\otimes\pX)\otimes(\pX\otimes I)
+   +(I\otimes\pZ)\otimes(\pZ\otimes I)\big].
+\]
+This keeps the two Pauli labels correlated across copies. We use these terms before projecting onto the swap eigenspaces.
+
+\subsection{The three-site identity}
+
+From now through Section~\ref{verification} take $n=3$. Encode a subset $u$ by the integer $\sum_{\ell\in u}2^{\ell-1}$. Thus $0$ denotes the empty support and $7$ the full support. Let
+\[
+ \calP=\{(u,v): |u|+|v|\ge2\},\qquad F_{u,v}=X_u\otimes X_v.
+\]
+Both orders occur. This choice makes each feature vanish to second order along the one-site perturbations in \eqref{one}, whose deficit at the threshold is quartic.
+
+For $(u,v)\in\calP$ and $m\subseteq u\cup v$ set
+\[
+ F'_{u,v,m}=S_m F_{u,v}S_m .
+\]
+Exchanging both copies identifies the triples $(u,v,m)$ and $(v,u,(u\cup v)\setminus m)$ as labels for the same matrix. Take the lexicographically smaller triple in each pair. On these canonical triples impose one further restriction. If $u\ne0$ and $u\cup v=7$, retain only $m=0,7$. In all other cases retain every canonical triple. The lists $F,F'$ have lengths $57,90$. The restriction on $m$ reduces the size of the certificate.
+
+Two lists on a single copy, indexed by $\calP$, complete the construction. Set
+\[
+ U_{u,v}=X_u X X_v,\qquad V_{u,v}=X_u X_v.
+\]
+For Hermitian $X$ let
+\begin{equation}\label{poly}
+ P(X)=(\tau X^3)^2-
+ \frac{1}{125}\sum_R 2^{|R|}3^{3-|R|}\tau\big((E_RX)^6\big).
+\end{equation}
+For $X\ge0$ this is $G_{3,6,2/5}(X)$. We only identify the two expressions on that cone.
+
+\begin{lemma}[Rational identity]\label{cert}
+There are four families $A_s,B_s,C_s,D_s$ of real symmetric matrices, $0\le s\le7$, and two further real symmetric matrices $H,K$, all strictly greater than $I/60$, such that every Hermitian $X$ satisfies
+\begin{align}
+ P(X)={}&\calD(X\otimes X,F',A)+\calD(X_0\otimes X_0,F,B)\notag\\
+ &+\calD(X_0\otimes X,F,C)+\calD(X\otimes X^\sharp,F,D)\notag\\
+ &+\sum_{i,j\in\calP} H(i,j)\re\tau(U_i^*U_j)
+  +\sum_{i,j\in\calP} K(i,j)\re\tau(X V_i^* X V_j).
+ \label{identity}
+\end{align}
+The matrices are given by the integers in \textnormal{\texttt{grams.json}} with the decoding rule in Section~\ref{verification}.
+\end{lemma}
+
+Section~\ref{verification} proves the lemma by exact coefficient comparison. The two types of trace in \eqref{poly} explain the usefulness of the projections. On a single site the identity permutation gives the product of two traces of length three. The swap joins the same two words into a sixfold trace.
+
+\begin{corollary}\label{positive}
+For some $\lambda>1/60$, every $X\ge0$ with $t=\tau X$ satisfies
+\begin{equation}\label{strong}
+ P(X)\ge \lambda t^2
+ \left[\N{X-tI}{2}^4+2t^2\sum_{|u|\ge2}\N{X_u}{2}^2\right].
+\end{equation}
+\end{corollary}
+\begin{proof}
+Take $\lambda$ to be the least eigenvalue among the $B_s$. All terms on the right of \eqref{identity}, grouped by matrix, are nonnegative. Indeed, Proposition~\ref{gram} applies to all four weights by \eqref{sharp}. The last two sums use the Gram matrices of $U_i$ and $X^{1/2}V_i X^{1/2}$. Keeping the $B$ family gives
+\[
+ P(X)\ge\lambda t^2\sum_{(u,v)\in\calP}\N{X_u}{2}^2\N{X_v}{2}^2.
+\]
+Pairs of nonempty supports give the fourth power in \eqref{strong} by orthogonality. Pairs with one empty support give the remaining sum.
+\end{proof}
+
+\section{Exact verification of the identity}\label{verification}
+
+The data for Lemma~\ref{cert} consist of $7\,386$ integer numerators with common denominator
+\[
+ N=1\,843\,200\,000\,000\,000\,000\,000\,000.
+\]
+ Run \texttt{python -I -S -B verify.py} beside \texttt{grams.json} for the integer proof. Only the search for the matrices used semidefinite optimization.
+
+\subsection{Reconstructing and testing the matrices}
+
+Order the families as $A,B,C,D,H,K$. The matrices have order 90 in $A$ and 57 elsewhere. Order pairs and canonical triples lexicographically by integer masks. Identify entries under transposition, simultaneous site permutation in both indices and the sector $s$, and simultaneous interchange of $u,v$ in both indices. In the last operation leave $m$ unchanged before returning triples to canonical form. These are restrictions on the chosen matrices and require no symmetry of the weights.
+
+Scan sectors $0,1,3,7$ (just $0$ for $H,K$), then increasing rows $i$, then increasing columns $j\le i$. Read a numerator at each unfilled position and fill its orbit. The six lengths are $3098,1306,1306,1306,185,185$.
+
+For each integer matrix $M$ so obtained, form an integer lower triangular matrix $L$ by Cholesky recursion on $M-\lfloor 1677N/10^5\rfloor I$, rounding quotients and square roots down. The checker verifies that $60(M-LL^{\mathsf T})-NI$ has positive diagonal and is strictly diagonally dominant. Thus $M/N>I/60$ for all 34 matrices.
+
+\subsection{Local traces}
+
+Expand $X$ in the 64 Pauli words with real coefficients. Fix an ordered sextuple. At one site write $a,b,c,d,e,f$ for the six letters. Products of Pauli labels are bitwise exclusive-or $\oplus$, up to phase. A site with $a\oplus b\oplus c\oplus d\oplus e\oplus f\ne0$ gives zero in every trace. Otherwise define
+\[
+ \sigma_a\sigma_b\sigma_c\sigma_d\sigma_e\sigma_f=i^k I,\qquad
+ h=\one_{\{a\oplus b\oplus c=0\}}.
+\]
+Put $J=\sigma_a\sigma_b\sigma_c$ and $L=\sigma_d\sigma_e\sigma_f$. For the normalized one-qubit trace $\tau_2$ and single-site swap $S$,
+\begin{align}
+ \tau_2(J)\tau_2(L)&=i^k h,\notag\\
+ (\tau_2\otimes\tau_2)\left((J\otimes L)\frac{I+\epsilon S}{2}\right)
+   &=\frac{i^k}{4}(2h+\epsilon),\qquad \epsilon=\pm1 .
+ \label{local}
+\end{align}
+Indeed $\tr((J\otimes L)S)=\tr(JL)$ with ordinary traces.
+
+Use bold letters for the six support masks across the three sites. Put $\sigma=\re i^{\sum_\ell k_\ell}$ and let $d_*$ be the number of sites in the union of the six supports. Scale \eqref{identity} by $64=4^3$. The ordered contribution to the left side is
+\begin{equation}\label{left}
+ 64\sigma\left(\prod_\ell h_\ell-\frac{2^{d_*}5^{3-d_*}}{125}\right).
+\end{equation}
+The second term uses the probability that every site in the union is retained.
+
+For the two-copy terms cyclically rotate the trace to $T(L_j W L_i\Pi_s)$. Put the first and fourth words in $L_j$, the second and fifth in $W$, the third and sixth in $L_i$. For unexchanged features the row and column are
+\[
+ i=(\symbf c,\symbf f),\qquad
+ j=(\symbf a,\symbf d).
+\]
+Omit a term whenever a required index is absent. By \eqref{local} the basic multiplier in sector $s$ is
+\begin{equation}\label{mult}
+ \sigma\prod_{\ell=1}^3
+ \big(2h_\ell+(-1)^{\one_{\ell\in s}}\big).
+\end{equation}
+Multiply this by the matrix entry and the corresponding weight factor
+\[
+ \begin{array}{c|ccc}
+  &B&C&D\\ \hline
+  &\one_{\{\symbf b=\symbf e=0\}}&
+    \one_{\{\symbf b=0\}}&(-1)^{|\symbf e|}
+ \end{array}
+\]
+For $A$ sum over all canonical row and column triples with the specified supports. In the row swap mask exchange the third and sixth letters site by site. In the column swap mask exchange the first and fourth. Recompute $k_\ell,h_\ell$ in that order and use \eqref{mult} with no further factor.
+
+The last two sums contribute respectively
+\begin{align*}
+ 64\sigma\,H\big((\symbf c,\symbf a),(\symbf d,\symbf f)\big),\\
+ 64\sigma\,K\big((\symbf d,\symbf c),(\symbf f,\symbf a)\big).
+\end{align*}
+For example, the $K$ term reads $X X_{\symbf c}X_{\symbf d}X X_{\symbf f}X_{\symbf a}$ under the trace. Cycling the last factor to the front gives the prescribed order.
+
+\subsection{Which coefficients must be checked?}
+
+A local row with zero exclusive-or has all three nonzero letter counts of the same parity. If they are even, a permutation of the nonzero labels preserves the product phase. If they are odd, it multiplies the phase by the sign of that permutation. Indeed, anticommute distinct nonidentity Pauli matrices until equal labels are adjacent. Exchanging two label classes of sizes $a,b$ in the ordering introduces the sign $(-1)^{ab}$. This sign is independent of the six positions, including any partial swaps. The half-product indicator is unchanged. Thus the same sign multiplies both sides under any local relabelling.
+
+If the total number of nonidentity letters is odd, every product phase is imaginary and the real parts vanish. We may also permute sites by the symmetry of the matrices. Finally a monomial is determined by its multiset of six Pauli words.
+
+The routine \texttt{classes} enumerates the $4^5$ local rows with zero exclusive-or, naming nonzero letters by first occurrence. This gives 187 types. Taking triples of these types, discarding odd total parity and identifying simultaneous permutations of columns and permutations of sites leaves $1\,633$ representatives. For each representative the routine \texttt{identity} sums over all distinct orders of its six words, keeping the original labels. This accounts for repeated words without a multiplicity correction.
+
+Over $814\,339$ ordered assignments the checker evaluates \eqref{left}, \eqref{mult} and the single-copy terms. For each representative the two sums agree after multiplication by $125N$. This proves Lemma~\ref{cert}.\hfill$\square$
+
+An independent check avoids the orbit reduction of the monomials. It tests all $4\,096$ local letter sequences against the explicit matrices, checks the $954\,304$ surviving real monomial coefficients and verifies the $2\,202$ leading principal minors of the 34 matrices $60M-NI$ by fraction-free elimination. The accompanying files give both checks.
+
+\section{From a polynomial identity to an open set of exponents}\label{extension}
+
+The strict margin in \eqref{strong} controls a perturbation of both exponents. Compactness alone would leave a gap at scalar inputs. To close it we must keep the quadratic term on supports of size at least two and the fourth-order term on the remaining directions.
+
+\begin{lemma}\label{open}
+For $(p,q)$ in an open neighborhood of $(3,6)$ and $X\ge0$ with $\tau X=1$,
+\begin{equation}\label{pert}
+ G_{p,q,\bal(p,q)}(X)\ \ge\ \frac1{60}
+ \left(\N{X-I}{2}^4+2\sum_{|u|\ge2}\N{X_u}{2}^2\right).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Write $X=I+Y$ with $\tau Y=0$ and split $Y=Y_1+Y_2$ into exact supports of size one and of size at least two. Put $a=\N{Y}{2}$ and $b=\N{Y_2}{2}$. Denote the left side by $g_{p,q}(Y)$.
+
+In a fixed small ball about zero, $I+Y$ and all its marginals have spectrum in $[1/2,3/2]$. There the function is smooth jointly in $p,q,Y$, as follows for instance by expanding real powers about the identity. Its constant and linear terms vanish. With $r=\bal(p,q)$ the homogeneous quadratic term is
+\[
+ \frac q2\sum_{u\ne0}\big[(p-1)-(q-1)r^{|u|}\big]\N{Y_u}{2}^2 .
+\]
+Indeed the probability that $u\subseteq R$ is $r^{|u|}$. This expression vanishes on singleton supports for every parameter pair.
+
+The cubic term vanishes when $Y=Y_1$. Each summand then acts on one qubit, is traceless, and has eigenvalues of opposite sign and equal magnitude. The summands commute and their joint spectral measure under $\tau$ is a product. Hence $Y_1$ and each $E_RY_1$ have symmetric spectral measures. All their odd moments vanish.
+
+Put $\delta=|p-3|+|q-6|$. The difference of the quadratic terms is bounded in magnitude by $C\delta b^2$. Every monomial in the difference of cubic terms contains a factor from $Y_2$, giving $C\delta a^2 b$. Taylor's formula applied to the parameter derivatives gives a bound $C\delta a^4$ for the difference of the remainders, since fourth derivatives in $Y$ of those derivatives are uniformly bounded on a smaller closed ball. Thus
+\[
+ |g_{p,q}(Y)-g_{3,6}(Y)|\le C'\delta(a^4+b^2).
+\]
+Now use $\lambda>1/60$ in \eqref{strong}. The positive matrices with $\tau X=1$ outside the open ball form a compact set on which $a^4+2b^2$ is bounded away from zero. Continuity of the powers, including at zero eigenvalues, and the same strict margin finish the proof.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Shrink the neighborhood so that $q>4$ and $(1-\bal(p,q))^3>1/5$. If $R\subseteq R'$ then $E_R E_{R'}=E_R$ and $E_R$ contracts each Schatten norm by averaging Pauli conjugations on omitted sites. Coupling the retained sets with independent uniform random variables shows that $F_{q,r}$ is nondecreasing in $r$. By \eqref{pert} and homogeneity,
+\[
+ G_{p,q,r}(A)\ge\frac{(\tau A)^{q-4}}{60}\N{A-(\tau A)I}{2}^4
+ \qquad(A\ge0,\ r\le\bal(p,q)).
+\]
+
+For complex $X$ put $A=|X^*|$, $B=|X|$, and $t=\tau A=\tau B$. The block matrix with diagonal $A,B$ and upper right block $X$ is positive by polar decomposition. Applying $E_R$ entrywise preserves positivity. Thus
+\[
+ E_RX=(E_RA)^{1/2}C_R(E_RB)^{1/2},\qquad \N{C_R}{\infty}\le1 .
+\]
+This follows by conjugating the block matrix by the inverse square roots of its diagonal blocks on their supports. Positivity forces the off-diagonal blocks to vanish on the corresponding kernels. Schatten H\"older and the arithmetic--geometric mean inequality give
+\[
+ \N{E_RX}{q}^q\le\tfrac12\big(\N{E_RA}{q}^q+\N{E_RB}{q}^q\big).
+\]
+Keep the exact difference $t^q-|\tau X|^q$ when $R=\varnothing$. With $v=\tau|X|^2-t^2$ and $w=t^2-|\tau X|^2$, we obtain
+\begin{align*}
+ G_{p,q,r}(X)
+ &\ge t^{q-4}v^2/60+(1-r)^3(t^q-|\tau X|^q)\\
+ &\ge t^{q-4}(v^2/60+w^2/5)
+ \ \ge\ t^{q-4}(v+w)^2/65 .
+\end{align*}
+Here $t^q-|\tau X|^q\ge t^{q-4}(t^4-|\tau X|^4)\ge t^{q-4}w^2$ since $0\le|\tau X|\le t$ and $q>4$. Orthogonal projection onto the scalars gives $v+w=\inf_z\N{X-zI}{2}^2$, proving \eqref{complexstab} and the equality statement.
+
+Finally $G_{p,q,r}(I+sZ)$ has quadratic coefficient $q[(p-1)-(q-1)r]/2$, negative above the claimed threshold. Equation~\eqref{one} gives the optimal fourth order there at $(3,6)$.
+\end{proof}
+
+\subsection{Stability below the threshold}
+
+For $d=\N{X-(\tau X)I}{2}$ and $t=\tau|X|$, the same proof gives the more precise estimate
+\begin{equation}\label{interior}
+ G_{3,6,r}(X)\ge\frac{27}{1745}t^2d^4+
+ \big[(2/5)^3-r^3\big]\N{X}{2}^4d^2,\qquad 0\le r\le 2/5.
+\end{equation}
+Indeed at the threshold the preceding argument retains $27/125$ in place of $1/5$, giving the displayed fourth-order constant by Cauchy--Schwarz. Write $m_k$ for the mean of $\N{E_RX}{6}^6$ over sets with $|R|=k$. Adding a uniformly chosen new site shows $m_k\le m_{k+1}$. Differentiating \eqref{moment} for $0\le s\le 2/5$ yields
+\[
+ \frac{d}{ds}F_{6,s}(X)=
+ 3\sum_{k=0}^2\binom2k s^k(1-s)^{2-k}(m_{k+1}-m_k)
+ \ge3s^2(m_3-m_0).
+\]
+Here $m_3-m_0=\tau|X|^6-|\tau X|^6\ge\N{X}{2}^4 d^2$ by monotonicity of normalized norms and factorization of a difference of cubes. Integration proves \eqref{interior}. The perturbations in \eqref{one} show the transition from quadratic to quartic order as $r$ reaches $2/5$.
+
+\Needspace{7\baselineskip}
+\subsection{Additional classical sites}
+
+Let $n>3$ and suppose $X$ is diagonal in fixed local bases on the last $n-3$ sites, with arbitrary three-qubit matrix blocks $X_y$ indexed by binary strings $y$. For all $(p,q)$ in Theorem~\ref{main}, the same threshold holds on this class. Indeed, write $T$ for the three-qubit flagged map and $K$ for classical erasure on the other sites. For each classical output flag and retained string $z$, the three-qubit output is an average of $T X_y$ over compatible strings. By the triangle inequality its flagged $L^q$ norm is at most
+\[
+ K\big(y\mapsto\N{TX_y}{q}\big)(z)\le K\big(y\mapsto\N{X_y}{p}\big)(z).
+\]
+Classical $p\to q$ contraction follows by iterating the one-bit bound using the same triangle inequality for the remaining output coordinates. Taking the $L^q$ norm over $z$ proves the assertion. Necessity follows from the one-site test. The averaging step uses a classical label and gives no induction on an additional unrestricted matrix factor.
+
+\section*{Acknowledgment}
+Zirun Nie set the research objective and requested careful verification. Astra, an OpenAI Codex assistant, identified Yu's question, developed the decomposition and the analytic argument, computed the rational certificate and wrote the manuscript. A separate Codex agent implemented the exhaustive coefficient and principal-minor checks and contributed the estimate below the threshold. Both computations verify the finite matrix identity and positivity. The analytic arguments have not been formalized.
+
+\Needspace{7\baselineskip}
+\begin{thebibliography}{9}
+\raggedright
+
+\bibitem{bao}
+Z. Bao, Y. Dong, F. Ou and P. Yao,
+\href{https://arxiv.org/abs/2311.14321v2}{Hypercontractivity for quantum erasure channels via variable multipartite log-Sobolev inequality},
+\emph{IEEE Trans. Inform. Theory} 71 (2025), 5400--5417. Numbering follows arXiv:2311.14321v2.
+
+\bibitem{nair}
+C. Nair and Y. N. Wang,
+\href{https://chandra.ie.cuhk.edu.hk/pub/papers/HC/BEC.pdf}{Evaluating hypercontractivity parameters using information measures},
+\emph{Proc. IEEE Int. Symp. Inform. Theory} (2016), 570--574.
+
+\bibitem{asymptotic}
+Z. Nie, \href{https://ghoulrabbit.github.io/quantum-erasure-hypercontractivity/}{Sharp asymptotics for quantum erasure hypercontractivity}, preprint, version 1.0, 15 December 2026.
+
+\bibitem{yu}
+Y. Yu, \href{https://doi.org/10.5281/zenodo.24658452}{Hypercontractivity for qubit erasure channels}, technical note, version 1.1, 29 November 2026, doi:10.5281/zenodo.24658452. See \href{https://github.com/yy5652-hash/open-research-notes-2026/blob/25e6a067f1ce82066b5d09dcb91c142690645d0f/erasure_hypercontractivity/PUBLIC_NOTE.md\#open-problems}{Open problems}.
+
+\end{thebibliography}
+\end{document}

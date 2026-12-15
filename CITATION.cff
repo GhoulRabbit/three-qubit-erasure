@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "Please cite this preprint."
+type: generic
+title: "Sharp hypercontractivity for erasure on three qubits"
+authors:
+  - family-names: Nie
+    given-names: Zirun
+version: "1.0"
+date-released: "2026-12-16"
+url: "https://ghoulrabbit.github.io/three-qubit-erasure/"
+repository-code: "https://github.com/GhoulRabbit/three-qubit-erasure"

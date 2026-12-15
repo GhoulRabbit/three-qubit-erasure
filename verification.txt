@@ -1,0 +1,2 @@
+Each of the 34 real Gram matrices strictly exceeds I/60.
+All 1633 real coefficient orbits match exactly (814339 assignments).

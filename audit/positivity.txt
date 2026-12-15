@@ -1,0 +1,10 @@
+Input SHA256 3d9516f89f34d7ebc54fc35c0bbbd09db57d0a6095e4d5cb6090b833fb65a4c5
+Common denominator 1843200000000000000000000 maximum absolute numerator 146837727677639387568660480
+Local 2x2 and 4x4 matrix traces verified on all 4096 words, 1024 active.
+Family A 8 matrices, 720 positive leading minors.
+Family B 8 matrices, 456 positive leading minors.
+Family C 8 matrices, 456 positive leading minors.
+Family D 8 matrices, 456 positive leading minors.
+Family H 1 matrices, 57 positive leading minors.
+Family K 1 matrices, 57 positive leading minors.
+Sylvester criterion certifies all 34 Gram matrices above I/60, 2202 minors.
