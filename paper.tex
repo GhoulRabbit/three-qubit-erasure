@@ -1,17 +1,11 @@
 \documentclass[12pt,a4paper]{article}
-\usepackage[hmargin=25mm,vmargin=24mm]{geometry}
+\usepackage[hmargin=27mm,top=23mm,bottom=25mm]{geometry}
 \usepackage{amsmath,amssymb,amsthm,fontspec,unicode-math}
 \usepackage{microtype,needspace}
 \usepackage[hidelinks,unicode]{hyperref}
 \setmainfont{Times New Roman}
 \setmathfont{texgyretermes-math.otf}
-\setlength{\parskip}{6bp}
-\setlength{\parindent}{1.15em}
 \setlength{\emergencystretch}{2em}
-\raggedbottom
-\widowpenalty=10000
-\clubpenalty=5000
-\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
@@ -40,14 +34,19 @@
 \newcommand{\pY}{\sigma_2}
 \newcommand{\pZ}{\sigma_3}
 \hypersetup{pdftitle={Sharp hypercontractivity for erasure on three qubits},pdfauthor={Zirun Nie}}
+\setlength{\parskip}{6bp}
+\setlength{\parindent}{1.15em}
+\raggedbottom
+\widowpenalty=6500
+\clubpenalty=6500
+\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
 \begin{document}
 \begin{center}
-{\fontsize{19bp}{23bp}\selectfont\bfseries Sharp hypercontractivity for erasure\\on three qubits\par}
-\vspace{5pt}{\large Zirun Nie\par}
-Qiuzhen College, Tsinghua University\par
-16 December 2026 \quad Version 1.0
+{\fontsize{19bp}{23bp}\selectfont\bfseries Sharp hypercontractivity for erasure on three qubits\par}
+\vspace{6pt}{\large Zirun Nie\par}
+{\small Qiuzhen College, Tsinghua University\par}
+\vspace{3pt}Version 1.0, 16 December 2026
 \end{center}
-
 \noindent\textbf{Abstract.}
 Retain each of three qubits independently with probability $r$ and replace the others by their normalized partial trace. We prove that the resulting flagged map contracts $L^3$ into $L^6$ exactly when $r\le 2/5$, resolving a question of Yu. The threshold remains $(p-1)/(q-1)$ throughout an open neighborhood of $(3,6)$. For positive inputs the sixth-degree deficit admits an exact decomposition into trace squares on one and two copies. Swapping individual sites between the copies allows a single Pauli component to contribute to both factors. The accompanying integer certificate verifies the decomposition and gives a fourth-order stability estimate for arbitrary complex matrices.
 
