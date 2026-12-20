@@ -1,0 +1,58 @@
+Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)
+Mathlib pin in lakefile.toml. Fresh build with -DwarningAsError=true.
+Only the named mathematical statements below are checked.
+
+ErasureProof/Fifth.lean  SHA-256 006c1e0dd249fee77130620d39d4ba354e44c9b95501e7f7bcaecc417a1055b5
+ErasureProof/Shift.lean  SHA-256 b9c16fa1fef641e5f7d2ad68ba27d34665325140d7106dbe9e64b31102aa7c0a
+ErasureProof/Effective.lean  SHA-256 abe00b20538907bc3c37ef04e324bdee420b6c2cefa30f6afe7c0b37c930b0fa
+ErasureProof/Gram.lean  SHA-256 9f12f8797f1b62a7316aeb16b20764816988d33382be9927a9b8401cacd96c6a
+ErasureProof/Sparse.lean  SHA-256 79b736b2f2a1a0f46c4741a7d60b3735afa9cf0894708e1b713cf5a53ee55679
+ErasureProof/Levels.lean  SHA-256 1091f8c8fa1d8fd6f4c267f600b31c4f814ee3890c3ddee830fe90bbcc0214f1
+ErasureProof/Profile.lean  SHA-256 43a51eb68a1a29465b12ed5a61a9cdfd14d4a63a49689d4bbbad8e79e9072c31
+ErasureProof/Tilt.lean  SHA-256 64400110f88149564139cab0531d910a5c8d9ef97fdbc3b36c78d17cc9a6d202
+ErasureProof.lean  SHA-256 f9163ac089abd7748db01818f2b99627f56342f3c074c7dae849f6bd131910af
+
+Erasure.input_holder  [Classical.choice, Quot.sound, propext]
+Erasure.sharp_factor  [Classical.choice, Quot.sound, propext]
+Erasure.equality_case  [Classical.choice, Quot.sound, propext]
+Erasure.oneSite  [Classical.choice, Quot.sound, propext]
+Erasure.quarter_rate  [Classical.choice, Quot.sound, propext]
+Erasure.rank_reduction  [Classical.choice, Quot.sound, propext]
+Erasure.phi_identity  [Classical.choice, Quot.sound, propext]
+Erasure.phi_nonneg  [Classical.choice, Quot.sound, propext]
+Erasure.phi_clipped  [Classical.choice, Quot.sound, propext]
+Erasure.phi_sum  [Classical.choice, Quot.sound, propext]
+Erasure.oneSite4  [Classical.choice, Quot.sound, propext]
+Erasure.constants  [Classical.choice, Quot.sound, propext]
+Erasure.mixed  [Classical.choice, Quot.sound, propext]
+Erasure.effective  [Classical.choice, Quot.sound, propext]
+Erasure.effective_gap  [Classical.choice, Quot.sound, propext]
+Erasure.explicit_gap  [Classical.choice, Quot.sound, propext]
+Erasure.eighth_power  [Classical.choice, Quot.sound, propext]
+Erasure.support_numbers  [Classical.choice, Quot.sound, propext]
+Erasure.squares  [Classical.choice, Quot.sound, propext]
+Erasure.cross_abs  [Classical.choice, Quot.sound, propext]
+Erasure.offdiag  [Classical.choice, Quot.sound, propext]
+Erasure.margin  [Classical.choice, Quot.sound, propext]
+Erasure.gram_family  [Classical.choice, Quot.sound, propext]
+Erasure.quartic  [Classical.choice, Quot.sound, propext]
+Erasure.boundary  [Classical.choice, Quot.sound, propext]
+Erasure.interior  [Classical.choice, Quot.sound, propext]
+Erasure.prescribed_deficits  [Classical.choice, Quot.sound, propext]
+Erasure.remove_polynomial  [Classical.choice, Quot.sound, propext]
+Erasure.tensor_levels  [Classical.choice, Quot.sound, propext]
+Erasure.odds_identity  [Classical.choice, Quot.sound, propext]
+Erasure.odds_sign  [Classical.choice, Quot.sound, propext]
+Erasure.tiltDerivatives  [Classical.choice, Quot.sound, propext]
+Erasure.odds_deriv  [Classical.choice, Quot.sound, propext]
+Erasure.slope_deriv  [Classical.choice, Quot.sound, propext]
+Erasure.strict_curvature  [Classical.choice, Quot.sound, propext]
+Erasure.threshold_stationary  [Classical.choice, Quot.sound, propext]
+Erasure.threshold_tilt  [Classical.choice, Quot.sound, propext]
+Erasure.odds_concave  [Classical.choice, Quot.sound, propext]
+Erasure.odds_origin  [Classical.choice, Quot.sound, propext]
+Erasure.odds_ratio  [Classical.choice, Quot.sound, propext]
+Erasure.slope_origin  [Classical.choice, Quot.sound, propext]
+
+8 proof modules, one aggregate import, 41 theorems.
+Exit status 0.

@@ -1,0 +1,11 @@
+{
+  "exact_margin": "3031/76032",
+  "nonscalar_and_controls": 115,
+  "with_e_below_one": 56,
+  "inequality_checks": 4474,
+  "max_scaled_excess": 1.923998970400247e-15,
+  "exact_large_examples": 189,
+  "min_large_ratio": 0.992094916078417,
+  "width_base": 1.235264711003273,
+  "exponent": 0.30482023721840573
+}

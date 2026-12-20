@@ -5,7 +5,7 @@ title: "Sharp hypercontractivity for erasure on three qubits"
 authors:
   - family-names: Nie
     given-names: Zirun
-version: "1.0"
-date-released: "2026-12-16"
+version: "2.0"
+date-released: "2026-12-20"
 url: "https://ghoulrabbit.github.io/three-qubit-erasure/"
 repository-code: "https://github.com/GhoulRabbit/three-qubit-erasure"

@@ -1,6 +1,6 @@
 # Sharp hypercontractivity for erasure on three qubits
 
-Zirun Nie · Qiuzhen College, Tsinghua University · 16 December 2026 · Version 1.0
+Zirun Nie · Qiuzhen College, Tsinghua University · 20 December 2026 · Version 2.0
 
 [Paper](paper.pdf) · [TeX](paper.tex) · [Exact certificate](grams.json) · [Integer verifier](verify.py) · [Preprint page](https://ghoulrabbit.github.io/three-qubit-erasure/)
 
@@ -18,7 +18,17 @@ holds for all complex 8 × 8 matrices exactly when 0 ≤ r ≤ 2/5. Equality for
 
 **三量子位擦除信道的 3 到 6 超收缩阈值是多少？** 每个量子位独立保留，最优保留概率恰为 2/5。结论覆盖任意复矩阵，包括纠缠输入。等号恰在标量矩阵取得。额外站点可在固定局部基下为对角形式，四个及以上任意量子位的推广仍待解决。
 
-The earlier [asymptotic estimates](https://ghoulrabbit.github.io/quantum-erasure-hypercontractivity/) concern varying spectra, exponent ratios and unrestricted tensor powers. The present certificate uses two copies, local swaps and Pauli supports at fixed dimension. The proof is independent of those estimates.
+## What can be proved on arbitrarily many qubits?
+
+Throughout, retention is 2/5 and F denotes the flagged sixth moment with normalized traces. The unrestricted inequality on all tensor powers remains open.
+
+* [Theorem 5.1](paper.pdf#page=11) treats every complex translate zI + X for n ≥ 24 and effective rank (Tr |X|)²/Tr |X|² ≤ 2^(n/4). The sixth-moment gap is at least (3|z|⁴ τ|X|² + (τ|X|³)²)/32. The coefficient tends uniformly to one for effective rank o((3125/2048)^(n/2)). The unshifted estimate has a separate test using the 12/5 moment.
+* [Theorem 6.1](paper.pdf#page=13) reduces the unrestricted question to projections of rank 2^n/n for n a power of two. Does the largest F at that rank decay as n^(−2+o(1))? Any counterexample on any matrix forces a fixed power improvement over n^(−2) at every sufficiently large such n. [Proposition 6.2](paper.pdf#page=15) gives a duality between the maximum moments and regularized norms.
+* [Theorem 7.1](paper.pdf#page=16) identifies the optimal exponential rate at every rank for diagonal projections. The same rate holds for arbitrary subspaces of ranks at most 2^(0.033 n). [Theorem 8.1](paper.pdf#page=18) gives the leading constant and the first exponential correction for Hamming balls, with any tie breaking. The comparison at rank 2^n/n costs a factor of order (log n)² relative to the conjectured upper bound.
+
+**任意多个量子比特的 3 到 6 超收缩可以只检验一个秩吗？** 每个维数取 n = 2^j 个量子比特，只需在秩为 2^n/n 的所有正交投影上控制六阶矩的衰减指数。基串按正号个数降序排列，取前 2^n/n 个张成的子空间，所得六阶矩与 1/(n²(log n)²) 之比趋于文中给出的常数。任意子空间能否把它提高一个固定的 n 的正幂，仍待解决。
+
+The three-site certificate uses two copies, local swaps and Pauli supports. The new higher-dimensional bounds also use [the crossing norm theorem](https://ghoulrabbit.github.io/quantum-erasure-hypercontractivity/). Compare [local contraction on an L⁴ neighborhood](https://ghoulrabbit.github.io/local-hypercontractivity/) and [Lei Yu's classical stability exponent](https://arxiv.org/abs/2102.06935).
 
 ## Reproduce the finite part of the proof
 
@@ -40,10 +50,20 @@ python -I -S -B independent.py ../grams.json
 
 [Independent Python source](audit/independent.py) · [C# source](audit/FullAudit.cs) · [Runner](audit/fullcheck.ps1) · [Positivity log](audit/positivity.txt) · [Coefficient log](audit/enumeration.txt)
 
-The two checks cover Lemma 2.2. The extensions to positive and general complex inputs, the perturbation in the exponents and the stability bounds are proved analytically in the paper. Neither the full proof nor the analytic arguments have been formalized in Lean.
+These two exact checks cover Lemma 2.2. The analytic extensions are proved in the text.
+
+## Formal and numerical checks
+
+[Lean source and instructions](lean/README.md) · [Recorded build and axiom audit](lean/verification.txt) · [Further tests](checks/README.md)
+
+The eight Lean modules cover 41 auxiliary statements, including diagonal dominance, moment inequalities, a tensor-power limit with explicit hypotheses and strict concavity of the tilted log odds. The full matrix arguments and the moderate-deviation proof are on paper. Numerical examples do not enter the proofs.
 
 ## Citation
 
-Zirun Nie. *Sharp hypercontractivity for erasure on three qubits*. Version 1.0, 16 December 2026. [Preprint](https://ghoulrabbit.github.io/three-qubit-erasure/). [Citation metadata](CITATION.cff).
+Zirun Nie. *Sharp hypercontractivity for erasure on three qubits*. Version 2.0, 20 December 2026. [Preprint](https://ghoulrabbit.github.io/three-qubit-erasure/). [Citation metadata](CITATION.cff).
 
-The acknowledgment in the paper describes the role of Astra in the proof, checks and writing.
+[First edition, 16 December 2026](https://github.com/GhoulRabbit/three-qubit-erasure/tree/v1.0) · [Current edition](https://github.com/GhoulRabbit/three-qubit-erasure/tree/v2.0)
+
+Astra, an OpenAI Codex assistant, developed the proofs, prepared the manuscript and performed partial formal checks. The acknowledgment identifies the separate agent's contributions to the original audit.
+
+PDF SHA-256 `925cf63d032b4a509dc2338fb5a06db11517ccd49253f165896359058ceabcad`

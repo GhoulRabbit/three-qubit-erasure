@@ -5,7 +5,7 @@
 \usepackage[hidelinks,unicode]{hyperref}
 \setmainfont{Times New Roman}
 \setmathfont{texgyretermes-math.otf}
-\setlength{\emergencystretch}{2em}
+\setlength{\emergencystretch}{3em}
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
@@ -45,10 +45,10 @@
 {\fontsize{19bp}{23bp}\selectfont\bfseries Sharp hypercontractivity for erasure on three qubits\par}
 \vspace{6pt}{\large Zirun Nie\par}
 {\small Qiuzhen College, Tsinghua University\par}
-\vspace{3pt}Version 1.0, 16 December 2026
+\vspace{3pt}Version 2.0, 20 December 2026
 \end{center}
 \noindent\textbf{Abstract.}
-Retain each of three qubits independently with probability $r$ and replace the others by their normalized partial trace. We prove that the resulting flagged map contracts $L^3$ into $L^6$ exactly when $r\le 2/5$, resolving a question of Yu. The threshold remains $(p-1)/(q-1)$ throughout an open neighborhood of $(3,6)$. For positive inputs the sixth-degree deficit admits an exact decomposition into trace squares on one and two copies. Swapping individual sites between the copies allows a single Pauli component to contribute to both factors. The accompanying integer certificate verifies the decomposition and gives a fourth-order stability estimate for arbitrary complex matrices.
+Retain each qubit independently with probability $2/5$ and reveal the retained set. We prove the sharp $L^3$ to $L^6$ inequality for three qubits, answering a question of Y.~Yu. An exact trace-square certificate gives fourth-order stability and persists under perturbations of the exponents. In every tensor power we prove the inequality for arbitrary scalar translates of matrices of small effective rank, with an asymptotically optimal stability constant. For general inputs the question reduces to one prescribed projection rank in each of a sequence of dimensions. We compute the exponential rate of the largest sixth moment at every rank for diagonal projections and at ranks up to $2^{0.033n}$ for arbitrary projections. A sharp moderate-deviation estimate gives a concrete comparison at the prescribed ranks.
 
 \section{The threshold on three sites}
 
@@ -94,7 +94,25 @@ Bao, Dong, Ou and Yao \cite[Section~1.3]{bao} asked about exponents above two an
 
 Yu \cite{yu} proved the reduction to the one-bit criterion for two qubits, gave a local argument near scalar matrices at the classical boundary for every fixed number of qubits, and obtained the global bound $r\le1/3$ at $(3,6)$ by the power substitution above. Yu's section on open problems singled out the global case $(n,p,q,r)=(3,3,6,2/5)$. Theorem~\ref{main} settles this case and gives nearby exponents by controlling the directions in which the second variation vanishes.
 
-The estimates in \cite{asymptotic} address a different limit, allowing an arbitrary number of sites and varying the spectrum or the ratio of exponents. Its exact multiplicativity results for exponents crossing two or for integral $p'$ and $q$ do not cover $p=3$, $p'=3/2$, $q=6$. The present proof uses no estimate from that work. It is a computer-assisted polynomial identity at fixed dimension, followed by an analytic perturbation argument.
+The proof on three sites is independent of the norm theorem in \cite{asymptotic}. That theorem computes the exact norm on any number of sites for $p\le 2\le q$. Its hypothesis fails at $(3,6)$. Below we use it at other exponents, including in a regime where the single-site norm exceeds one.
+
+\subsection{Effective rank and the remaining projection problem}
+
+Put $F_j=F_{j,2/5}$, $F=F_6$, $G=G_{3,6,2/5}$ and $m_j(X)=\tau|X|^j$. We denote the flagged map by $T_n$, so that $F_j(X)=\N{T_n X}{j}^j$ with the output trace given by the flag probabilities. The following two examples indicate the scale of the estimates proved in Sections~\ref{ranksec}--\ref{moderate}.
+
+First take $Y=zI+X$ on $n\ge24$ sites. If $X$ has rank at most $2^{n/4}$ then
+\[
+ G(Y)\ge\frac{3|z|^4m_2(X)+m_3(X)^2}{32}.
+\]
+The amplitude, phase and singular bases of $X$ are arbitrary. Small perturbations of a scalar in a normalized $L^4$ ball are treated in \cite{local}. A projection of trace $\mu$ scaled by $\mu^{-1/2}$ has $L^4$ norm $\mu^{-1/4}$, so the estimate above also deals with perturbations far outside such a ball. Theorem~\ref{trans} gives the precise effective-rank condition, which even allows $X$ to have full rank.
+
+Next take $n$ a power of two and put $k=2^n/n$. For an orthogonal projection $P$ of rank $k$, the conjectured inequality reads $F(P)\le n^{-2}$. There is considerable freedom in the choice of the subspace. Choosing the $k$ basis strings with the most plus signs gives a value asymptotic to
+\[
+ \frac{3^6}{16\pi^2\sqrt{3(3/5)^5}}\frac{1}{n^2(\log n)^2}.
+\]
+It suffices to show that no subspace improves on this choice by a fixed positive power of $n$ along a subsequence. A failure on a single matrix of any size would give such an improvement for all sufficiently large powers of two. Theorems~\ref{prescribed} and~\ref{benchmark} prove these assertions. Throughout, logarithms are natural unless a base is indicated.
+
+The comparison uses six correlated strings. In the classical setting L.~Yu \cite{strongBL} obtains a variational formula for the exponent of $q$-stability. Here the erasure coupling admits a one-parameter formula, and we also need finer information when the exponent tends to zero. Section~\ref{profile} identifies an interval on which the same exponential rate holds for entangled subspaces. Outside that interval the upper bound for general subspaces is left open.
 
 \section{Squares with two copies}\label{squares}
 
@@ -255,7 +273,7 @@ The last two sums contribute respectively
 \end{align*}
 For example, the $K$ term reads $X X_{\symbf c}X_{\symbf d}X X_{\symbf f}X_{\symbf a}$ under the trace. Cycling the last factor to the front gives the prescribed order.
 
-\subsection{Which coefficients must be checked?}
+\subsection{Reduction to coefficient orbits}
 
 A local row with zero exclusive-or has all three nonzero letter counts of the same parity. If they are even, a permutation of the nonzero labels preserves the product phase. If they are odd, it multiplies the phase by the sign of that permutation. Indeed, anticommute distinct nonidentity Pauli matrices until equal labels are adjacent. Exchanging two label classes of sizes $a,b$ in the ordering introduces the sign $(-1)^{ab}$. This sign is independent of the six positions, including any partial swaps. The half-product indicator is unchanged. Thus the same sign multiplies both sides under any local relabelling.
 
@@ -347,8 +365,347 @@ Let $n>3$ and suppose $X$ is diagonal in fixed local bases on the last $n-3$ sit
 \]
 Classical $p\to q$ contraction follows by iterating the one-bit bound using the same triangle inequality for the remaining output coordinates. Taking the $L^q$ norm over $z$ proves the assertion. Necessity follows from the one-site test. The averaging step uses a classical label and gives no induction on an additional unrestricted matrix factor.
 
+\section{A dimension-dependent effective-rank bound}\label{ranksec}
+
+The moment $F_6$ admits useful upper bounds even when an intermediate norm exceeds one. To see this, first take a projection of trace $\mu$. Since its output has spectrum in $[0,1]$, a bound $F_5\le C^n\mu^{5/2}$ beats the target $\mu^2$ as soon as $C^n\sqrt\mu<1$. We will preserve this gain for arbitrary singular values and for every translation by a scalar.
+
+For $X\ne0$ let $A=m_2(X)$, $B=m_3(X)$, and put
+\begin{align*}
+ \mu&=\frac{m_1(X)^2}{A},&
+ K&=2^n\mu=\frac{(\tr|X|)^2}{\tr|X|^2},\\
+ C&=\left(\frac{8192}{3125}\right)^{1/4},&
+ \kappa&=\frac{2}{C^2}=\sqrt{\frac{3125}{2048}},&
+ e&=C^n\sqrt\mu=\sqrt{K/\kappa^n}.
+\end{align*}
+Here $K$ is the effective rank used in this section. Cauchy--Schwarz on the nonzero singular values gives $1\le K\le\operatorname{rank}X$, with equality on the right for scalar multiples of partial isometries.
+
+\begin{theorem}\label{trans}
+For every nonzero complex matrix on $n$ qubits,
+\begin{equation}\label{sixfive}
+ F_6(X)\le C^n m_{12/5}(X)^{5/2}\le eB^2.
+\end{equation}
+If $e\le1$, then for all $z\in\C$,
+\begin{align}
+ G(zI+X)&\ge c(e,\mu)\big(3|z|^4A+B^2\big),\label{translated}\\
+ c(e,\mu)&=1-e-2\sqrt\mu-3(1+e)\mu^{1/4}-\tfrac{50}3\mu^{5/12}.\notag
+\end{align}
+In particular $n\ge24$ and $K\le2^{n/4}$ imply $c>1/32$. When $K=o(\kappa^n)$, the coefficient tends to one uniformly in the translation, and this limit is optimal.
+\end{theorem}
+
+\begin{proof}
+The tracial case of \cite[Theorems 1.1 and 1.2]{asymptotic} gives
+\begin{equation}\label{crossing}
+ F_2(X)\le\N{X}{7/5}^2,\qquad
+ F_4(X)\le(26/25)^n A^2,\qquad
+ F_5(X)\le C^n A^{5/2}.
+\end{equation}
+Indeed the first inequality is at the one-bit threshold. In the last two it suffices to test a positive pair $1\pm t$, $0\le t\le1$. For $s=t^2$ the fourth-moment comparison is
+\[
+ 26(1+s)^2-25(1+12s/5+2s^2/5)=(1-4s)^2.
+\]
+The fifth-moment ratio is $(2u-1)u^{-5/4}$ with $u=(1+s)^2$. Its derivative is $(5-2u)/(4u^{9/4})$, so its maximum is $4/(5/2)^{5/4}=C$.
+
+To pass from five to six, take singular bases $u_i,v_i$ of $M=E_RX$, so $u_i^*Mv_i=s_i(M)$. Compress the image under $E_R$ of the positive polar block from Section~\ref{extension} to the two vectors $u_i\oplus0,0\oplus v_i$. Its determinant gives
+\[
+ s_i(M)^2\le
+ \big(u_i^*E_R(|X^*|)u_i\big)\big(v_i^*E_R(|X|)v_i\big).
+\]
+Each factor is the value of a state on a positive input. Denote the corresponding values on $|X^*|^{6/5},|X|^{6/5}$ by $c_i,d_i$, respectively. Jensen's inequality for the scalar spectral measures gives $s_i(M)^6\le(c_i^5d_i^5)^{1/2}$. Apply Cauchy--Schwarz in the weighted sum over flags and indices, then Jensen's inequality for the fifth power in each output basis. Thus
+\[
+ F_6(X)\le \big[F_5(|X^*|^{6/5})F_5(|X|^{6/5})\big]^{1/2}
+ \le C^n m_{12/5}(X)^{5/2}.
+\]
+H\"older gives $m_{12/5}\le A^{3/5}B^{2/5}$ and $A^2\le m_1B$, hence $A^{3/2}\le\sqrt\mu B$. This proves \eqref{sixfive}. Interpolating between the first and second norms gives $\N{X}{7/5}\le m_1^{3/7}A^{2/7}$. We will use
+\begin{equation}\label{threeaux}
+ F_2(X)\le\mu^{3/7}A,\qquad F_5(X)\le eAB,\qquad F_6(X)\le eB^2 .
+\end{equation}
+
+The case $z=0$ follows from \eqref{sixfive}. Otherwise replace $X$ by $X/z$, which leaves $\mu$ and $e$ unchanged. It suffices to treat $z=1$. Put
+\[
+ P=3A+B^2,\qquad a=\re\tau X,\qquad y=m_3(I+X)-1.
+\]
+The linear term $6a$ in the output has no fixed sign. On the input side the same term can be isolated exactly, even when $X$ is nonnormal. For
+$\phi(u)=(u-1)^2(u+1/2)=u^3-\frac32u^2+\frac12$,
+\[
+ y-3a=\tfrac32 A+\tau\phi(|I+X|).
+\]
+Indeed $m_2(I+X)=1+2a+A$. Write $u_i,s_i$ for the decreasing singular values of $I+X,X$. Their min--max characterization and the triangle inequality give $u_i\ge s_i-1$. For $s_i\ge2$, monotonicity of $\phi$ above one gives
+\[
+ \phi(u_i)\ge(s_i-2)^2(s_i-1/2)\ge s_i^3-\tfrac92s_i^2.
+\]
+For $s_i\le2$ the right side is nonpositive. Combining the resulting trace bound with $\phi\ge0$ gives $2y-6a\ge3A$ and $B-y\le3(A-a)$. As $B^2-y^2\le2B(B-y)$, we obtain
+\begin{equation}\label{inp}
+ (1+y)^2\ge1+6a+P-6AB-6|a|B.
+\end{equation}
+The remaining mixed products obey
+\begin{equation}\label{mixed75}
+ |a|B\le\sqrt\mu P/3,\qquad
+ A^2\le\sqrt\mu P/3,\qquad 2AB\le\mu^{1/4}P .
+\end{equation}
+For the first two use $|a|\le\sqrt{\mu A}$, $A^2\le\sqrt{\mu A}B$ and $3\sqrt A B\le P$. For the last, square both sides and use
+\[
+ 4A^2B^2\le4\sqrt\mu\sqrt A B^3
+ \le\sqrt\mu(4A+B^2)B^2\le\sqrt\mu P^2.
+\]
+
+Expand the trace of $((I+T_nX)^*(I+T_nX))^3$. The six linear terms sum to $6a$ by trace preservation. For each word of degree $j$ tracial H\"older bounds the modulus of its trace by $F_j(X)$. Suppressing the argument $X$ gives
+\[
+ F_6(I+X)\le1+6a+15F_2+20F_3+15F_4+6F_5+F_6.
+\]
+Since $(26/25)^{24}<C^4$ and $e\le1$, we have $(26/25)^n\le C^{n/6}\le\mu^{-1/12}$. By \eqref{crossing} and \eqref{mixed75}, $F_4\le\mu^{5/12}P/3$. The same bound for $F_2$ follows from $3/7>5/12$ and \eqref{threeaux}. Finally $2F_3\le F_2+F_4$. On subtracting the output bound from \eqref{inp}, these three moments cost at most $50\mu^{5/12}P/3$. Terms containing $AB$ cost at most $3(1+e)\mu^{1/4}P$, and $6|a|B$ costs at most $2\sqrt\mu P$. This proves \eqref{translated}.
+
+If $n\ge24$ and $K^4\le2^n$, then $\mu\le2^{-18}$ and
+\[
+ e^8\le(2\cdot2048^2/3125^2)^n\le(16/25)^8 .
+\]
+Use $\sqrt\mu\le1/512$, $\mu^{1/4}\le1/22$ and $\mu^{5/12}\le1/180$ in \eqref{translated} to get $c\ge3031/76032>1/32$.
+
+For the last assertion $K=o(\kappa^n)$ implies $e,\mu\to0$. Take $X=-2Q$ for a nonzero orthogonal projection $Q$ of rank $o(\kappa^n)$. Then $K=\operatorname{rank}Q$, $\mu=\tau Q$ and $I-2Q$ is unitary. Jensen's inequality gives
+\[
+ F_6(I-2Q)\ge|1-2\mu|^6\ge1-12\mu,\qquad
+ 3A+B^2=12\mu+64\mu^2 .
+\]
+The ratio in \eqref{translated} with $z=1$ tends to one. The optimal growth rate allowed for $K$ remains open.
+\end{proof}
+
+\section{Projection tests in one prescribed rank}\label{psec}
+
+For an orthogonal projection $P$ write
+\[
+ d(P)=-\log\tau P,\qquad c(P)=-\log F(P),\qquad
+ M_n(k)=\max_{\operatorname{rank}P=k} F(P)
+ \quad(1\le k\le 2^n).
+\]
+Use the logarithms for $P\ne0$. The maximum exists by compactness. Since $0\le T_nP\le I$, we have $(\tau P)^6\le F(P)\le\tau P$ and hence $d(P)\le c(P)\le6d(P)$. Define
+\[
+ b_*=\inf_{m,\,0<\tau P<1}\frac{c(P)}{d(P)},\qquad
+ p_*=\min\{p\ge1:\N{T_m X}{6}\le\N{X}{p}\ \text{for all }m,X\}.
+\]
+Here and below $m$ denotes a positive integer and a projection in this infimum acts on $m$ qubits. The minimum exists by continuity and contraction at $p=6$, which follows by averaging unitary conjugations in each flag.
+
+\begin{theorem}\label{prescribed}
+Let $1\le k_j<2^{n_j}$ be integers with $L_j=\log(2^{n_j}/k_j)\to\infty$ and $L_j/n_j\to0$. Then
+\begin{equation}\label{prescribedEq}
+ \lim_{j\to\infty}\frac{-\log M_{n_j}(k_j)}{L_j}
+ =b_*=\frac6{p_*},\qquad \frac74\le b_*\le2 .
+\end{equation}
+In particular the $3\to6$ inequality on every tensor power holds exactly when
+$M_n(2^n/n)\le n^{-2+o(1)}$ along $n=2^j$.
+\end{theorem}
+
+\begin{proof}
+Fix a nontrivial projection $P$ on $m$ sites and abbreviate $d=d(P)$, $c=c(P)$. Take $h=\lceil L_j/d\rceil$. Once $n_j\ge m(L_j/d+1)$, form $P^{\otimes h}$ and add identity factors up to $n_j$ sites. Its normalized trace is $e^{-hd}\le k_j/2^{n_j}$. Enlarge the range to dimension $k_j$. The flagged map is positive, and the trace of the sixth power is increasing in the positive order by eigenvalue monotonicity. The sixth moment before enlargement is $e^{-hc}$ by multiplicativity on simple tensors. Thus
+\begin{equation}\label{pad}
+ b_*\le\frac{-\log M_{n_j}(k_j)}{L_j}
+ \le \frac{hc}{L_j}\le\frac cd+\frac c{L_j}.
+\end{equation}
+First take the upper limit and then the infimum over $P$.
+
+We explain why projections suffice. For $1\le p\le6$, suppose that for some $D\ge1$,
+\begin{equation}\label{restrict}
+ \N{T_mP}{6}\le D^m (\tau P)^{1/p}
+ \quad\text{for all }m,P .
+\end{equation}
+Take $X\ge0$ on $m$ sites with $s$ distinct positive eigenvalues. Each positive eigenvalue of $X^{\otimes h}$ is determined by $s$ multiplicities between $0$ and $h$. There are at most $(h+1)^s$ distinct values. For each spectral summand $\lambda Q$,
+\[
+ \N{T_{mh}(\lambda Q)}6\le D^{mh}\lambda(\tau Q)^{1/p}
+ \le D^{mh}\N{X}{p}^h.
+\]
+The triangle inequality implies
+$\N{T_m X}6^h\le(h+1)^sD^{mh}\N{X}{p}^h$.
+Taking $h$th roots and letting $h\to\infty$ removes the polynomial. The polar-block estimate of Section~\ref{extension} transfers the bound from $|X|,|X^*|$ to $X$. This proves \eqref{restrict} with $P$ replaced by arbitrary inputs and the corresponding $p$-norm on the right.
+
+Take $D=1$ and $p=6/b_*$ to get $p_*\le6/b_*$. Testing $p_*$ on projections proves the reverse inequality. At $p=2,q=7/2$ the crossing theorem \cite[Theorem 1.2]{asymptotic} gives $F_{7/2}(P)\le(\tau P)^{7/4}$. Since $0\le T_mP\le I$ this also bounds $F(P)$. Finally, on the one-site input $I+sZ$, $F$ has quadratic coefficient $6$, whereas $\N{I+sZ}p^6$ has coefficient $3(p-1)$. Hence $p_*\ge3$.
+\end{proof}
+
+In particular any strict failure on any input yields a projection $P$ with $c/d=2-\eps$ for some $\eps>0$. Equation~\eqref{pad} then gives $M_{n_j}(k_j)\ge F(P)e^{-(2-\eps)L_j}$ throughout the tail of \emph{every} sequence in Theorem~\ref{prescribed}. The coefficient $F(P)$ and the threshold on $n_j$ are independent of the test rank apart from the space requirement in \eqref{pad}.
+
+\subsection{The limiting curve at positive logarithmic density}
+
+A rate at each positive density gives more information than the critical exponent alone. Put $l=\log2$ and define for $0\le\delta\le l$ and $1\le p\le6$
+\[
+ R(\delta)=\inf_{m,P:\ d(P)\ge m\delta}\frac{c(P)}m,\qquad
+ \Lambda(p)=\sup_{m\ge1}\frac1m\log\N{T_m}{p\to6}^6 .
+\]
+The infimum is over nonzero projections. The endpoint $R(0)$ is zero, and $\delta\le R(\delta)\le6\delta$ by Jensen's inequality and approximation of $e^{-m\delta}$ from below by normalized ranks. At $\delta=l$ the latter estimate follows by testing a rank-one projection.
+
+\begin{proposition}\label{dual}
+The function $R$ is convex, nondecreasing and $6$-Lipschitz, with right derivative $b_*$ at zero. Uniformly over $1\le k\le2^n$,
+\begin{equation}\label{Rlim}
+ -n^{-1}\log M_n(k)=R\big(n^{-1}\log(2^n/k)\big)+o(1).
+\end{equation}
+The two descriptions are related by
+\begin{align}
+ \Lambda(p)&=\max_{0\le\delta\le l}\{6\delta/p-R(\delta)\},\label{dual1}\\
+ R(\delta)&=\max_{1\le p\le6}\{6\delta/p-\Lambda(p)\}.\label{dual2}
+\end{align}
+\end{proposition}
+
+\begin{proof}
+There are two ways to adjust a rank. Enlarging a subspace increases its moment. To reduce rank from $r$ to $k<r$, average the rank-$k$ subprojections obtained by selecting $k$ vectors of a fixed orthonormal basis of the range. Their average is $(k/r)P$, so convexity of $F$ gives one of moment at least $(k/r)^6F(P)$. In particular the cost of achieving an additional logarithmic deficit $a$ is at most $6a$ whenever both ranks are integral.
+
+Fix $P$ on $m$ sites. Use $\lfloor n/m\rfloor$ copies with identity padding, then adjust the resulting rank to $k$. For $\delta_{n,k}=\log(2^n/k)/n$ this gives
+\[
+ R(\delta_{n,k})\le -\frac1n\log M_n(k)
+ \le \frac{\lfloor n/m\rfloor}n c(P)
+ +6\left(\delta_{n,k}-\frac{\lfloor n/m\rfloor}n d(P)\right)_+ ,
+\]
+where $u_+=\max(u,0)$. Choose $k=\lfloor 2^n e^{-n\delta'}\rfloor$ for any $0\le\delta'\le l$. Then $\delta_{n,k}\ge\delta'$ and $\delta_{n,k}\to\delta'$. If $d(P)\ge m\delta$, monotonicity of $R$ gives
+$R(\delta')\le c(P)/m+6(\delta'-\delta)_+$ on passing to the limit. Taking the infimum proves the Lipschitz bound. Now let $\delta_{n,k}$ tend to any $\delta$. The same comparison and continuity give convergence in \eqref{Rlim}, uniformly by compactness.
+
+Concatenating projections on disjoint blocks adds the two costs and the two deficits. For $\delta_1,\delta_2$ take projections of ranks $\lfloor2^{n_i}e^{-n_i\delta_i}\rfloor$ attaining $M_{n_i}$, where $n_1,n_2\to\infty$ and $n_1/(n_1+n_2)\to\theta$. Apply \eqref{Rlim} to the factors and to their product rank. This proves convexity. The lower bound $R(\delta)\ge b_*\delta$ and the choices $\delta=d(P)/m$ show that $\inf_{\delta>0}R(\delta)/\delta=b_*$.
+
+For \eqref{dual1}, the projection reduction \eqref{restrict} identifies $\Lambda(p)$ with the supremum of $(6d(P)/p-c(P))/m$. Each such value is at most the right side of \eqref{dual1} by the definition of $R$. Conversely, projections approaching its infimum at $\delta$ have $d(P)/m\ge\delta$. This proves equality. Every point of the convex curve has a supporting slope in $[1,6]$, including the one-sided choices at the endpoints. Writing the slope as $6/p$ gives \eqref{dual2}.
+\end{proof}
+
+\section{A computable range of the projection curve}\label{profile}
+
+Identify the standard basis with $\{-1,1\}^n$. Let $H_{n,k}$ project onto the $k$ strings with largest coordinate sums, breaking ties arbitrarily. For $h=1,6$ put
+\begin{align*}
+ K_h(u)&=\log\big(\tfrac25\cosh(hu)+\tfrac35\cosh(u)^h\big),\\
+ I_h(a)&=\sup_{u\ge0}\{hau-K_h(u)\},\qquad 0\le a\le1 .
+\end{align*}
+Here $I_1(a)=\tfrac12[(1+a)\log(1+a)+(1-a)\log(1-a)]$ with $0\log0=0$. It increases strictly from $0$ to $\log2$. Write $J(\delta)=I_6(I_1^{-1}(\delta))$. Both rate functions $I_h$ are continuous up to $a=1$, as follows either from the displayed formula for $K_h$ or from the tilted laws below. Define
+\[
+ t_0=(5/8)^{1/4},\qquad a_0=\frac{2t_0}{1+t_0^2},\qquad
+ \delta_0=I_1(a_0),\qquad
+ \gamma=1-\frac{\delta_0}{\log2}=0.0330386\ldots .
+\]
+
+\begin{theorem}\label{hamming}
+Put $\delta=\log(2^n/k)/n$ and let $M_n^{\rm diag}(k)$ be the maximum restricted to diagonal projections. For every $1\le k\le 2^n$,
+\begin{equation}\label{sandwich}
+ \frac{e^{-nJ(\delta)-126}}{(n+1)^{127}}
+ \le F(H_{n,k})\le M_n^{\rm diag}(k)\le e^{-nJ(\delta)}.
+\end{equation}
+If $k\le2^{\gamma n}$, then $M_n(k)\le e^{-nJ(\delta)}$ as well. Consequently $R=J$ on $[\delta_0,\log2]$.
+\end{theorem}
+
+For rank one the last inequality is exact. If $|R|=r$, first trace out the other sites with ordinary trace. The resulting density matrix has sixth trace at most one. Restoring the normalizations in \eqref{moment} gives at most $2^{-r-6(n-r)}$ on this flag. A product vector attains the bound on every flag. Averaging gives
+$M_n(1)=(\tfrac25\cdot\tfrac12+\tfrac35\cdot2^{-6})^n=e^{-nJ(\log2)}$.
+
+\subsection{A monotone ratio for a tilted bit}
+
+When the input is a set of strings, $F$ is the probability that six completions of the retained signs all belong to the set. Indeed, given the flag and the retained signs, the conditional probability of membership is the corresponding entry of the output. Take the missing signs independently for each completion. The columns of the resulting array are independent. A column $W$ has law $\nu$ given by six copies of one fair sign with probability $2/5$ and six independent fair signs with probability $3/5$. Thus $K_6$ is the log moment generating function of the column sum. In particular $\nu(\one)=67/320$.
+
+Tilt $\nu$ by the weight $\exp(u\sum_i W_i-K_6(u))$. The mean of each sign becomes $b(u)=K_6'(u)/6$. Strict convexity gives a bijection $b:[0,\infty)\to[0,1)$. Set $L(u)=\operatorname{arctanh}b(u)$.
+
+\begin{lemma}\label{slopelem}
+The function $L(u)/u$ decreases strictly from $3$ to $1$ on $0<u<\infty$.
+\end{lemma}
+\begin{proof}
+With $z=e^{2u}$, conditioning on the first sign gives
+\[
+ L(u)=u+\tfrac12\log\frac{A(z)}{B(z)},\qquad
+ A(z)=64z^5+3(1+z)^5,\quad B(z)=64+3(1+z)^5.
+\]
+Indeed the tilted odds are $zA(z)/B(z)$. Write $D=z\,d/dz$ and $N(f)=fD^2f-(Df)^2$. Direct multiplication yields
+\[
+ -\tfrac12 L''(u)A(z)^2B(z)^2
+ =N(B)A^2-N(A)B^2=\sum_{i=1}^9 c_i(z^{20-i}-z^i),
+\]
+where, in increasing order of $i$, the coefficients are
+\begin{align*}
+ &(192960,\ 1543680,\ 5273280,\ 9423360,\ 28272000,\\
+ &\hspace{22mm}68766720,\ 88191360,\ 73781760,\ 46936320).
+\end{align*}
+All terms are positive for $z>1$. Since $L(0)=0$, strict concavity proves strict decrease. The endpoints follow from $L'(0)=K_6''(0)/6=3$ and $L(u)=u+O(1)$ as $u\to\infty$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{hamming}]
+Take $0<\delta<\log2$ and choose $a=b(u)$ with $I_1(a)=\delta$. Put $p=L(u)/u$. A positive one-bit input up to scaling and exchange of the bits has values $e^{v}, e^{-v}$, $0\le v\le\infty$, with the endpoint understood by a limit. The logarithm of the ratio of its output sixth moment to the sixth power of the input norm is
+\begin{equation}\label{oneprofile}
+ K_6(v)-\frac6p\log\cosh(pv).
+\end{equation}
+The derivative is $6(b(v)-\tanh(pv))$, of the sign of $L(v)/v-p$ for $v>0$. Lemma~\ref{slopelem} gives the unique maximum at $v=u$. Since $pu=\operatorname{arctanh}a$, the maximum equals $6\delta/p-J(\delta)$. Taking absolute values bounds arbitrary scalar pairs by positive ones.
+
+The classical norm tensorizes by the triangle argument of Section~\ref{extension}, retaining the single-site norm at each step. For a diagonal projection of trace $e^{-n\delta}$ the input contributes $e^{-6n\delta/p}$, giving the upper bound in \eqref{sandwich}. For $p\le2$, \cite[Theorem 1.1]{asymptotic} gives the identical bound on all projections. To locate the transition $p=2$, set $s=\tanh^2 v$. At this exponent the exponential of \eqref{oneprofile} equals
+\[
+ \frac{1+6s+6s^2+2s^3/5}{(1+s)^3}.
+\]
+Its derivative is $(3-24s^2/5)/(1+s)^4$, so the maximizing $\tanh v$ equals $t_0$ and the tilted mean is $\tanh(2v)=a_0$. Thus $p\le2$ exactly for $\delta\ge\delta_0$. The endpoints follow from the identity projection and the rank-one computation above.
+
+For the lower bound, the one-string Chernoff inequality shows that the number of strings of sum at least $na$ is at most $2^n e^{-nI_1(a)}=k$. All these strings belong to $H_{n,k}$. Write $\rho$ for the tilted column law of mean $a$, with the all-plus point mass at $a=1$ and the original law at $a=0$. Its relative entropy is
+\[
+ D(\rho\Vert\nu)=\sum_w \rho(w)\log\frac{\rho(w)}{\nu(w)}=I_6(a).
+\]
+Round $n\rho(w)$ down on the $63$ atoms other than $\one$, putting the balance at $\one$. Divide the counts by $n$ to get a type $\rho'$. Every coordinate mean has increased weakly, so any array of this type qualifies. Since $\nu$ has maximal mass at $\one$, the term $-\sum_w\rho(w)\log\nu(w)$ can only decrease. Moving $x$ down by $h\le1/n$ increases $x\log x$ by at most $-h\log h\le(1+\log n)/n$. The first bound follows from convexity, with largest increase on $[0,h]$. At $\one$ the argument increases by at most $63/n$, and the derivative is at most one. Therefore
+\[
+ nD(\rho'\Vert\nu)\le nI_6(a)+63\log n+126 .
+\]
+Under its own law, the type $\rho'$ has probability at least $(n+1)^{-64}$. Indeed its counts form a multinomial mode, as moving one excess count toward a deficit increases the probability, and there are at most $(n+1)^{64}$ types. Changing back to $\nu$ multiplies this probability by $e^{-nD(\rho'\Vert\nu)}$. This proves \eqref{sandwich}. The assertion for $R$ follows from \eqref{Rlim} and continuity.
+\end{proof}
+
+The threshold in Theorem~\ref{hamming} comes from the optimizing input exponent, which rises above two at higher ranks. In fact $J'(\delta)=6u/L(u)$ in the interior, so $J$ is convex with endpoint slopes $2,6$. By \eqref{dual1}--\eqref{dual2}, equality $R=J$ on the entire interval is equivalent to exact tensorization of the one-bit norm for all $2<p\le3$ at output exponent six. To see this, apply the same duality argument to diagonal matrices. The diagonal rate is $J$, and its dual is the log sixth power of the one-bit norm. For $1<p\le2$ the two norms already agree in every power, and continuity covers $p=1$. If agreement holds also up to $p=3$, the one-bit norm at $p=3$ is one and monotonicity gives $\Lambda(p)=0$ for $p\ge3$. Conversely equality of rates forces equality of the two suprema in \eqref{dual1}. Testing product inputs attains the classical value at each $n$, so no single power can have a larger norm.
+
+\section{Moderate deviations for Hamming balls}\label{moderate}
+
+At the prescribed ranks of Theorem~\ref{prescribed}, $n\delta$ may grow as slowly as $\log n$ or slower. Then the polynomial in \eqref{sandwich} can hide the leading term. We evaluate the comparison projection more precisely.
+
+\begin{theorem}\label{benchmark}
+Suppose $L=\log(2^n/k)\to\infty$ and $L=o(n^{2/3})$. For arbitrary choices within a tied layer,
+\begin{equation}\label{moderateEq}
+ F(H_{n,k})\sim
+ \frac{3^6}{16\pi^2\sqrt{3(3/5)^5}}\,
+ \frac{\exp(-2L)}{L^2}\exp\left(-\frac{4L^2}{27n}\right).
+\end{equation}
+Consequently, for $n=2^j$, $k=2^n/n$, the global $3\to6$ inequality is equivalent to
+$M_n(k)/F(H_{n,k})=n^{o(1)}$ as $j\to\infty$.
+\end{theorem}
+
+\begin{proof}
+For $h=1,6$, take $n$ independent columns of $h$ signs as in Section~\ref{profile}, and let $S$ be their vector sum. Write $\Sigma_h$ for the covariance of one column. The diagonal entries are $1$ and the off-diagonal entries $2/5$, so $\det\Sigma_1=1$ and $\det\Sigma_6=3(3/5)^5$.
+
+Take an integer threshold $na$ of the same parity as $n$ with $a\to0$ and $a\sqrt n\to\infty$. Let $u_h>0$ solve $K_h'(u_h)=ha$. Strict convexity gives uniqueness and $u_h\asymp a$. We first establish the coordinatewise tail estimate
+\begin{equation}\label{localtail}
+ \Pr\{S\ge na\one\}\sim
+ \frac{\exp(-nI_h(a))}{(2\pi n)^{h/2}u_h^h\sqrt{\det\Sigma_h}} .
+\end{equation}
+Tilt each column $W$ by $\exp(u_h\sum_iW_i-K_h(u_h))$. The tilted sign mean is $a\one$, and the covariance $\Sigma_h(u_h)$ tends to $\Sigma_h$. For the integer coordinates $(W+\one)/2$, all binary atoms have probabilities bounded below uniformly near $u_h=0$. Consequently outside any fixed neighborhood of zero in $[-\pi,\pi]^h$ the characteristic function has modulus uniformly below one. Indeed, equality in the triangle inequality would force the phases at $0$ and at the coordinate vectors to agree. Near zero the logarithm of the centered characteristic function has the uniform expansion
+\[
+ -\xi^{\mathsf T}\Sigma_h(u_h)\xi/8+O(|\xi|^3).
+\]
+After scaling $\xi$ by $1/\sqrt n$ in Fourier inversion, positive definiteness gives an integrable Gaussian bound on the central region and the complement contributes exponentially little. Every lattice mass is therefore $O(n^{-h/2})$. For $\N{v}{\infty}=o(\sqrt n)$ the extra phase tends to one on bounded rescaled regions, giving uniformly
+\[
+ \Pr_{u_h}\{S=na\one+2v\}\sim
+ \frac{2^h}{(2\pi n)^{h/2}\sqrt{\det\Sigma_h}}
+ \qquad(v\in\mathbb Z^h).
+\]
+In reversing the tilt, factor out $e^{-nI_h(a)}$ and sum with weights $\exp(-2u_h\sum_i v_i)$ over $v_i\ge0$. For fixed $B>0$ the range $v_i\le B/u_h$ is within the preceding estimate. The uniform mass bound and the geometric series show that the omitted sum is $O(e^{-2B}n^{-h/2}u_h^{-h})$. Let $B$ tend to infinity. The factor $2^h$ cancels the corresponding factor in $(1-e^{-2u_h})^h\sim(2u_h)^h$, proving \eqref{localtail}.
+
+Now choose $na$ to be the lowest sum present in $H_{n,k}$. A fair one-string tail at $na+2$ has probability at most $e^{-L}$, so the central limit theorem forces $a\sqrt n\to\infty$. The tail at $na$ has probability at least $e^{-L}$. Its Chernoff bound $e^{-na^2/2}$ gives $na^2\le2L$ and $a\to0$. For both $h$, the tails at $na$ and $na+2$ have ratio tending to one by \eqref{localtail}, since $I_h'(a)=hu_h=O(a)$ and $2/n=o(a)$. These tails bracket the required probabilities for every tie breaking. In particular,
+\[
+ L=nI_1(a)+\log(\sqrt{2\pi n}\,u_1)+o(1),\qquad
+ na^2=2L+O(\log L+L^2/n),
+\]
+using $I_1(a)=a^2/2+O(a^4)$ and $u_1\sim a$.
+
+The fourth moments of the column sums are $1$ and
+$(2/5)6^4+(3/5)(3\cdot6^2-2\cdot6)=576$. Expanding the logarithms and then the two Legendre transforms gives
+\begin{align*}
+ K_1(u)&=u^2/2-u^4/12+O(u^6),&
+ K_6(u)&=9u^2-33u^4/2+O(u^6),\\
+ u_1&=a+O(a^3),& u_6&=a/3+O(a^3),\\
+ I_1(a)&=a^2/2+a^4/12+O(a^6),&
+ I_6(a)&=a^2+11a^4/54+O(a^6).
+\end{align*}
+In the quotient of the $h=6$ tail by the square of the $h=1$ tail the prefactor is asymptotic to $3^6/((2\pi n)^2a^4\sqrt{\det\Sigma_6})$. The excess in the rate is
+\[
+ n(I_6(a)-2I_1(a))=na^4/27+O(na^6)
+ =4L^2/(27n)+O(L\log L/n+L^3/n^2).
+\]
+Both error terms tend to zero by the stated range for $L$. This proves \eqref{moderateEq}. At $L=\log n$, Theorem~\ref{prescribed} yields the equivalence.
+\end{proof}
+
+At this last scale the classical one-bit theorem bounds $M_n^{\rm diag}(k)/F(H_{n,k})$ by $O((\log n)^2)$. The remaining question is whether arbitrary quantum subspaces can gain a positive power of $n$.
+
+\Needspace{8\baselineskip}
+\section*{Scope of the formal checks}
+
+The two integer computations in Section~\ref{verification} check the three-site certificate. The separate Lean files verify the quadratic-form argument from diagonal dominance, its passage to real Gram coordinates, the scalar stability estimates in Section~\ref{extension}, and parts of the higher-dimensional proofs. These include the fifth-moment optimization, the translated scalar bound given the input and output estimates, the prescribed-rank limit given the padding inequality, the removal of polynomial spectral losses and the strict decrease in Lemma~\ref{slopelem}. The trace identities, matrix norm and singular-value arguments, distributional interpretations and lattice asymptotics use the proofs in the text. The Lean files do not certify the full theorems.
+
 \section*{Acknowledgment}
-Zirun Nie set the research objective and requested careful verification. Astra, an OpenAI Codex assistant, identified Yu's question, developed the decomposition and the analytic argument, computed the rational certificate and wrote the manuscript. A separate Codex agent implemented the exhaustive coefficient and principal-minor checks and contributed the estimate below the threshold. Both computations verify the finite matrix identity and positivity. The analytic arguments have not been formalized.
+Zirun Nie set the research objective and requested stronger results and formal checks. Astra, an OpenAI Codex assistant, identified Yu's question, developed the construction, proofs and higher-dimensional estimates, computed the rational certificate, wrote the manuscript and prepared the Lean files. A separate Codex agent implemented the original exhaustive coefficient and principal-minor checks and contributed the estimate below the threshold.
 
 \Needspace{7\baselineskip}
 \begin{thebibliography}{9}
@@ -365,7 +722,13 @@ C. Nair and Y. N. Wang,
 \emph{Proc. IEEE Int. Symp. Inform. Theory} (2016), 570--574.
 
 \bibitem{asymptotic}
-Z. Nie, \href{https://ghoulrabbit.github.io/quantum-erasure-hypercontractivity/}{Sharp asymptotics for quantum erasure hypercontractivity}, preprint, version 1.0, 15 December 2026.
+Z. Nie, \href{https://ghoulrabbit.github.io/quantum-erasure-hypercontractivity/}{Exact tensorization for weighted quantum erasure}, preprint, version 2.0, 17 December 2026.
+
+\bibitem{local}
+Z. Nie, \href{https://ghoulrabbit.github.io/local-hypercontractivity/}{The local radius of hypercontractivity under tensor powers}, preprint, version 1.0, 16 December 2026.
+
+\bibitem{strongBL}
+L. Yu, \href{https://arxiv.org/abs/2102.06935}{Strong Brascamp--Lieb inequalities}, arXiv:2102.06935.
 
 \bibitem{yu}
 Y. Yu, \href{https://doi.org/10.5281/zenodo.24658452}{Hypercontractivity for qubit erasure channels}, technical note, version 1.1, 29 November 2026, doi:10.5281/zenodo.24658452. See \href{https://github.com/yy5652-hash/open-research-notes-2026/blob/25e6a067f1ce82066b5d09dcb91c142690645d0f/erasure_hypercontractivity/PUBLIC_NOTE.md\#open-problems}{Open problems}.
