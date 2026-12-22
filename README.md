@@ -4,7 +4,9 @@ Zirun Nie · Qiuzhen College, Tsinghua University · 20 December 2026 · Version
 
 [Paper](paper.pdf) · [TeX](paper.tex) · [Exact certificate](grams.json) · [Integer verifier](verify.py) · [Preprint page](https://ghoulrabbit.github.io/three-qubit-erasure/)
 
-## Can three qubits be retained independently with probability 2/5?
+## Independent retention of three qubits
+
+Can three qubits be retained independently with probability 2/5?
 
 [Yi Yu, *Hypercontractivity for qubit erasure channels*, Open problems](https://github.com/yy5652-hash/open-research-notes-2026/blob/25e6a067f1ce82066b5d09dcb91c142690645d0f/erasure_hypercontractivity/PUBLIC_NOTE.md#open-problems) asks for the global inequality at (n,p,q,r) = (3,3,6,2/5). See also the [archived note, v1.1](https://doi.org/10.5281/zenodo.24658452) and [Bao, Dong, Ou and Yao, Eq. (10) and Section 1.3](https://arxiv.org/html/2311.14321v2#S1.SS3).
 
@@ -18,7 +20,7 @@ holds for all complex 8 × 8 matrices exactly when 0 ≤ r ≤ 2/5. Equality for
 
 **三量子位擦除信道的 3 到 6 超收缩阈值是多少？** 每个量子位独立保留，最优保留概率恰为 2/5。结论覆盖任意复矩阵，包括纠缠输入。等号恰在标量矩阵取得。额外站点可在固定局部基下为对角形式，四个及以上任意量子位的推广仍待解决。
 
-## What can be proved on arbitrarily many qubits?
+## Bounds for arbitrary numbers of qubits
 
 Throughout, retention is 2/5 and F denotes the flagged sixth moment with normalized traces. The unrestricted inequality on all tensor powers remains open.
 
@@ -30,7 +32,7 @@ Throughout, retention is 2/5 and F denotes the flagged sixth moment with normali
 
 The three-site certificate uses two copies, local swaps and Pauli supports. The new higher-dimensional bounds also use [the crossing norm theorem](https://ghoulrabbit.github.io/quantum-erasure-hypercontractivity/). Compare [local contraction on an L⁴ neighborhood](https://ghoulrabbit.github.io/local-hypercontractivity/) and [Lei Yu's classical stability exponent](https://arxiv.org/abs/2102.06935).
 
-## Reproduce the finite part of the proof
+## Verification of the finite part of the proof
 
 Use Python 3.10 or later. The main proof check reads only the certificate and uses standard-library integer arithmetic.
 
@@ -64,6 +66,6 @@ Zirun Nie. *Sharp hypercontractivity for erasure on three qubits*. Version 2.0, 
 
 [First edition, 16 December 2026](https://github.com/GhoulRabbit/three-qubit-erasure/tree/v1.0) · [Current edition](https://github.com/GhoulRabbit/three-qubit-erasure/tree/v2.0)
 
-Astra, an OpenAI Codex assistant, developed the proofs, prepared the manuscript and performed partial formal checks. The acknowledgment identifies the separate agent's contributions to the original audit.
+Astra, an AI assistant from OpenAI, developed the proofs, prepared the manuscript and performed partial formal checks. The acknowledgment identifies the separate agent's contributions to the original audit.
 
-PDF SHA-256 `e9d6127cb5f66281a9bc56cd4bb2b75adc4801dc1384b669cd29c42f2414beff`
+PDF SHA-256 `cb65fc8925b2fe9221505fe81d8ed3969722f759958aafdfa5cf95dbfa490d03`

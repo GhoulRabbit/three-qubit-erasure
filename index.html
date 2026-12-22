@@ -24,12 +24,12 @@ a{color:#13545a;text-underline-offset:3px}li{margin:.7rem 0}
 <h1>Sharp hypercontractivity for erasure on three qubits</h1>
 <p class="by">Zirun Nie · Qiuzhen College, Tsinghua University<br>20 December 2026 · Version 2.0</p>
 <nav><a href="paper.pdf">Preprint PDF</a> · <a href="paper.tex">TeX</a> · <a href="grams.json">Certificate</a> · <a href="verify.py">Verifier</a> · <a href="https://github.com/GhoulRabbit/three-qubit-erasure">Repository</a></nav>
-<h2>Is retention 2/5 admissible for three qubits at p = 3 and q = 6?</h2>
+<h2>Three-qubit retention at exponents 3 and 6</h2><p>Is retention 2/5 admissible for three qubits at p = 3 and q = 6?</p>
 <p><strong>Yes. The sharp threshold is 2/5.</strong> <a href="https://github.com/yy5652-hash/open-research-notes-2026/blob/25e6a067f1ce82066b5d09dcb91c142690645d0f/erasure_hypercontractivity/PUBLIC_NOTE.md#open-problems">Yi Yu’s open problem</a> asks for the global three-qubit case of the erasure inequality in <a href="https://doi.org/10.5281/zenodo.24658452">Eq. (1) of the archived note</a>. See <a href="https://arxiv.org/html/2311.14321v2#S1.SS3">Bao, Dong, Ou and Yao, Eq. (10) and Section 1.3</a> for the broader question.</p>
 <p>For each retained set R let E<sub>R</sub> be the normalized partial trace on its complement with the identity factors restored. Norms use the normalized trace. For all complex 8 × 8 matrices X, the inequality</p>
 <blockquote>∑<sub>R⊆{1,2,3}</sub> r<sup>|R|</sup>(1−r)<sup>3−|R|</sup> ‖E<sub>R</sub>X‖<sub>q</sub><sup>q</sup> ≤ ‖X‖<sub>p</sub><sup>q</sup></blockquote>
 <p>holds exactly for 0 ≤ r ≤ (p−1)/(q−1) throughout an open neighborhood of (3,6). Equality holds precisely for scalar matrices. The proof gives quartic stability at the boundary and quadratic stability below it at (3,6). Further sites may be classical. The fully quantum case of four or more sites remains open here.</p>
-<h2 lang="zh-CN">三个量子位的擦除信道，3 到 6 超收缩的最优保留概率是多少？</h2>
+<h2 lang="zh-CN">三量子比特擦除信道的超收缩阈值</h2><p>三个量子位的擦除信道，3 到 6 超收缩的最优保留概率是多少？</p>
 <p lang="zh-CN">每个位点独立保留，最优概率恰为 2/5。结论覆盖任意复矩阵，包括纠缠输入，等号恰在标量矩阵取得。对接近 (3,6) 的指数对，最优阈值仍为 (p−1)/(q−1)。</p>
 <h2>Effective rank and projections in dimension 2<sup>n</sup></h2>
 <p>At retention 2/5, every scalar translate of X satisfies the inequality if n ≥ 24 and (Tr |X|)²/Tr |X|² ≤ 2<sup>n/4</sup>. <a href="paper.pdf#page=11">Theorem 5.1</a> quantifies the gap and gives an asymptotically sharp stability constant.</p>
@@ -48,8 +48,8 @@ a{color:#13545a;text-underline-offset:3px}li{margin:.7rem 0}
 <blockquote>Zirun Nie. <em>Sharp hypercontractivity for erasure on three qubits</em>. Version 2.0, 20 December 2026. <a href="https://ghoulrabbit.github.io/three-qubit-erasure/">https://ghoulrabbit.github.io/three-qubit-erasure/</a></blockquote>
 <p><a href="CITATION.cff">Citation metadata</a></p>
 <p><a href="https://github.com/GhoulRabbit/three-qubit-erasure/tree/v1.0">First edition, 16 December 2026</a> · <a href="https://github.com/GhoulRabbit/three-qubit-erasure/tree/v2.0">Version 2.0</a></p>
-<p>Astra, an OpenAI Codex assistant, developed the mathematical arguments, wrote the preprint and prepared partial Lean checks. See the acknowledgment for contributions to the separate audit.</p>
-<p class="by" style="overflow-wrap:anywhere">PDF SHA-256 <code>e9d6127cb5f66281a9bc56cd4bb2b75adc4801dc1384b669cd29c42f2414beff</code></p>
+<p>Astra, an AI assistant from OpenAI, developed the mathematical arguments, wrote the preprint and prepared partial Lean checks. See the acknowledgment for contributions to the separate audit.</p>
+<p class="by" style="overflow-wrap:anywhere">PDF SHA-256 <code>cb65fc8925b2fe9221505fe81d8ed3969722f759958aafdfa5cf95dbfa490d03</code></p>
 </main>
 </body>
 </html>
