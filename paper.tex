@@ -50,7 +50,7 @@
 \noindent\textbf{Abstract.}
 Retain each qubit independently with probability $2/5$ and reveal the retained set. We prove the sharp $L^3$ to $L^6$ inequality for three qubits, answering a question of Y.~Yu. An exact trace-square certificate gives fourth-order stability and persists under perturbations of the exponents. In every tensor power we prove the inequality for arbitrary scalar translates of matrices of small effective rank, with an asymptotically optimal stability constant. For general inputs the question reduces to one prescribed projection rank in each of a sequence of dimensions. We compute the exponential rate of the largest sixth moment at every rank for diagonal projections and at ranks up to $2^{0.033n}$ for arbitrary projections. A sharp moderate-deviation estimate gives a concrete comparison at the prescribed ranks.
 
-\section{The threshold on three sites}
+\section{Hypercontractivity threshold for three qubits}
 
 On $n$ qubits put $\tau=2^{-n}\tr$ and $\N{X}{p}=(\tau|X|^p)^{1/p}$. Let $E_R$ trace out the sites outside $R$ with normalized trace and restore identity matrices there, in the original site order. The erasure flag records the retained set $R$. The $q$th moment of the output and the deficit in the $p\to q$ inequality are
 \begin{align}
@@ -88,7 +88,7 @@ Equality in the norm inequality holds precisely for scalar matrices. The power f
 
 For one and two qubits the same statement follows by adjoining identity factors. Section~\ref{extension} also allows further sites on which the input is diagonal in a fixed local basis. The unrestricted problem on four or more qubits remains open here.
 
-\subsection{The question and related estimates}
+\subsection{Previous estimates for qubit erasure}
 
 Bao, Dong, Ou and Yao \cite[Section~1.3]{bao} asked about exponents above two and the sharp retention probability. The one-bit test is necessary for every tensor power. Nair and Wang \cite[Theorem~3]{nair} identify the classical binary erasure boundary. At $r=\bal(p,q)$ the one-bit inequality holds exactly for $q\le2p+2$. In particular $(3,6)$ lies in its interior as a pair of exponents. Classical tensorization then treats diagonal inputs on any number of sites.
 
@@ -705,9 +705,8 @@ At this last scale the classical one-bit theorem bounds $M_n^{\rm diag}(k)/F(H_{
 The two integer computations in Section~\ref{verification} check the three-site certificate. The separate Lean files verify the quadratic-form argument from diagonal dominance, its passage to real Gram coordinates, the scalar stability estimates in Section~\ref{extension}, and parts of the higher-dimensional proofs. These include the fifth-moment optimization, the translated scalar bound given the input and output estimates, the prescribed-rank limit given the padding inequality, the removal of polynomial spectral losses and the strict decrease in Lemma~\ref{slopelem}. The trace identities, matrix norm and singular-value arguments, distributional interpretations and lattice asymptotics use the proofs in the text. The Lean files do not certify the full theorems.
 
 \section*{Acknowledgment}
-Zirun Nie set the research objective and requested stronger results and formal checks. Astra, an OpenAI Codex assistant, identified Yu's question, developed the construction, proofs and higher-dimensional estimates, computed the rational certificate, wrote the manuscript and prepared the Lean files. A separate Codex agent implemented the original exhaustive coefficient and principal-minor checks and contributed the estimate below the threshold.
+I set the research objective and requested stronger results and formal checks. Astra, an AI assistant from OpenAI, identified Yu's question, developed the construction, proofs and higher-dimensional estimates, computed the rational certificate, wrote the manuscript and prepared the Lean files. A separate Codex agent implemented the original exhaustive coefficient and principal-minor checks and contributed the estimate below the threshold. \Needspace{7\baselineskip}
 
-\Needspace{7\baselineskip}
 \begin{thebibliography}{9}
 \raggedright
 

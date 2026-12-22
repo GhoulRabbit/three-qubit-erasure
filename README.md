@@ -66,4 +66,4 @@ Zirun Nie. *Sharp hypercontractivity for erasure on three qubits*. Version 2.0, 
 
 Astra, an OpenAI Codex assistant, developed the proofs, prepared the manuscript and performed partial formal checks. The acknowledgment identifies the separate agent's contributions to the original audit.
 
-PDF SHA-256 `925cf63d032b4a509dc2338fb5a06db11517ccd49253f165896359058ceabcad`
+PDF SHA-256 `e9d6127cb5f66281a9bc56cd4bb2b75adc4801dc1384b669cd29c42f2414beff`
