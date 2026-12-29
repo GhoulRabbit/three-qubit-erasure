@@ -54,7 +54,7 @@ theorem margin [DecidableEq I] (M C : I → I → ℝ) (L : I → A → ℝ) (d 
       quad C x + ∑ i, (d i + rho) * x i ^ 2 := by
     unfold quad
     simp only [decomp, add_mul, sum_add_distrib, ite_mul, zero_mul, sum_ite_eq,
-      mem_univ, if_true, sq, mul_assoc]
+      mem_univ, ite_true, sq, mul_assoc]
   have hle := Finset.sum_le_sum (s := (univ : Finset I)) fun i _ =>
     mul_le_mul_of_nonneg_right (row i) (sq_nonneg (x i))
   rw [split]

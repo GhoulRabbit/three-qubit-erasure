@@ -18,7 +18,7 @@ theorem odds_ratio : StrictAntiOn (fun x => odds x / x) (Set.Ioi 0) := by
   intro x hx y hy h
   have x0 : 0 < x := hx
   have y0 : 0 < y := hy
-  have q := odds_concave.2 (Set.left_mem_Ici : (0:ℝ) ∈ Set.Ici 0)
+  have q := odds_concave.2 (Set.mem_Ici.mpr le_rfl : (0:ℝ) ∈ Set.Ici 0)
     (Set.mem_Ici.mpr y0.le) y0.ne (sub_pos.mpr ((div_lt_one y0).mpr h))
     (div_pos x0 y0) (sub_add_cancel 1 (x/y))
   simp only [smul_eq_mul, odds_origin, mul_zero, zero_add, div_mul_cancel₀ _ y0.ne'] at q

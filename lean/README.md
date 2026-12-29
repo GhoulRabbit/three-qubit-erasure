@@ -1,14 +1,6 @@
 # Lean checks for the erasure estimates
 
-This folder accompanies [version 2.0](../paper.pdf#page=20). The checks use Lean 4.19.0 and the mathlib commit recorded in [lakefile.toml](lakefile.toml). With Python 3.10 or later on the path, run here
-
-```sh
-lake update
-lake exe cache get
-lake env python verify.py --report reproduced.txt
-```
-
-[The verifier](verify.py) rebuilds the eight source modules and [aggregate import](ErasureProof.lean) in temporary directories with warnings treated as errors. It then checks the names and axiom dependencies of all 41 theorems. The [recorded output](verification.txt) lists source hashes and each dependency set. Only propext, Quot.sound and Classical.choice are allowed.
+The eight proof modules and [aggregate import](ErasureProof.lean) accompany [version 2.0](../paper.pdf#page=20). The audit covers 41 theorems.
 
 | File | Verified mathematical content | Inputs from the paper |
 |---|---|---|
@@ -22,3 +14,21 @@ lake env python verify.py --report reproduced.txt
 | [Tilt](ErasureProof/Tilt.lean) | Strict concavity and strict decrease of the ratio in Lemma 7.2, with derivative three at zero. | The function odds(x) in Lean is twice L(x/2) in the paper. |
 
 The trace-square identity, matrix tensorization, singular-value inequalities, rank interpolation and the probabilistic proof of the Hamming asymptotics are outside this Lean check. The main results have partial formal coverage.
+
+## Lean 4.37.1
+
+9 source files compiled with 0 warnings. The [record](verification-4.37.1.json) gives the source hashes, build order, warning counts and dependency revisions. The [toolchain](lean-toolchain) and [Lake configuration](lakefile.toml) fix Lean and [mathlib](https://github.com/leanprover-community/mathlib4/tree/58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf).
+
+All 41 axiom sets agree with the Lean 4.19.0 record.
+
+The direct build used the default warning policy. The logs were checked separately for warnings. The earlier scripts and verification records refer to Lean 4.19.0. The current run used direct compilation and separate axiom checks.
+
+From this directory, with Elan, Git and Python 3.11 or later installed, run
+
+```sh
+lake update
+lake exe cache get
+python verify-4.37.1.py
+```
+
+The [rebuild script](verify-4.37.1.py) checks the pinned revisions and source hashes, compiles the files in a fresh directory and compares the axiom reports by name. Use `python verify-4.37.1.py --inputs-only` for a source and configuration check without compilation. For the original commands and evidence, check out the [Lean 4.19.0 snapshot](https://github.com/GhoulRabbit/three-qubit-erasure/tree/f7b2e2380e6609beb76ad5fbb82247fe27043973).

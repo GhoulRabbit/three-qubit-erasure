@@ -4,6 +4,8 @@ Zirun Nie · Qiuzhen College, Tsinghua University · 20 December 2026 · Version
 
 [Paper](paper.pdf) · [TeX](paper.tex) · [Exact certificate](grams.json) · [Integer verifier](verify.py) · [Preprint page](https://ghoulrabbit.github.io/three-qubit-erasure/)
 
+**Lean 4.37.1.** [`lean-v4.37.1`](https://github.com/GhoulRabbit/three-qubit-erasure/tree/lean-v4.37.1) fixes the proof files and toolchain for this check. See [build instructions](lean/README.md) and the [Lean 4.19.0 snapshot](https://github.com/GhoulRabbit/three-qubit-erasure/tree/f7b2e2380e6609beb76ad5fbb82247fe27043973). The manuscript remains at version 2.0. Its statements and the scope of the formalization are unchanged. Historical checksums and version-specific scripts apply to the original snapshot.
+
 ## Independent retention of three qubits
 
 Can three qubits be retained independently with probability 2/5?
@@ -56,7 +58,7 @@ These two exact checks cover Lemma 2.2. The analytic extensions are proved in th
 
 ## Formal and numerical checks
 
-[Lean source and instructions](lean/README.md) · [Recorded build and axiom audit](lean/verification.txt) · [Further tests](checks/README.md)
+[Lean source and instructions](lean/README.md) · [Recorded build and axiom audit](lean/verification-4.37.1.json) · [Further tests](checks/README.md)
 
 The eight Lean modules cover 41 auxiliary statements, including diagonal dominance, moment inequalities, a tensor-power limit with explicit hypotheses and strict concavity of the tilted log odds. The full matrix arguments and the moderate-deviation proof are on paper. Numerical examples do not enter the proofs.
 

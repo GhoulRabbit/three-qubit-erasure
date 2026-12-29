@@ -60,8 +60,8 @@ theorem tiltDerivatives (x : ℝ) :
   refine ⟨?_,?_,?_,?_⟩
   · convert u.add v using 1; ring
   · convert v.const_add 64 using 1; ring
-  · convert ((h.pow 5).const_mul 320).add w using 1; ring
-  · convert w using 1; ring
+  · convert ((h.pow 5).const_mul 320).add w using 1; simp only [Pi.pow_apply]; ring
+  · convert w using 1; simp only [Pi.pow_apply]; ring
 
 theorem odds_deriv (x : ℝ) : HasDerivAt odds (slope x) x := by
   obtain ⟨ha,hb,_⟩ := tiltDerivatives x
